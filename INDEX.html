@@ -1,0 +1,3696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BoardReady — Grade 11–12 Exam &amp; Study Command Center</title>
+  <!-- Google Fonts: Plus Jakarta Sans & Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       BOARDREADY — FUTURISTIC ACADEMIC COMMAND CENTER (styles.css)
+       Inspired by Linear, Raycast, Apple & Premium Fintech Dashboards
+       ========================================================================== */
+    :root {
+      /* Futuristic Midnight & Obsidian Color Architecture */
+      --bg-app: #04070e;
+      --bg-surface: rgba(10, 16, 29, 0.78);
+      --bg-surface-solid: #0b1323;
+      --bg-subtle: rgba(19, 29, 49, 0.65);
+      --bg-elevated: #111a2f;
+
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+
+      --border-color: rgba(148, 163, 184, 0.11);
+      --border-strong: rgba(148, 163, 184, 0.22);
+      --border-glow: rgba(56, 189, 248, 0.35);
+
+      --brand-primary: #38bdf8;
+      --brand-primary-hover: #0ea5e9;
+      --brand-soft: rgba(56, 189, 248, 0.12);
+      --brand-lavender: #a78bfa;
+      --brand-lavender-soft: rgba(167, 139, 250, 0.12);
+      --brand-cyan: #22d3ee;
+      --brand-gradient: linear-gradient(135deg, #0f172a 0%, #1e1b4b 45%, #1d4ed8 85%, #0284c7 100%);
+      --accent-gradient: linear-gradient(135deg, #38bdf8 0%, #818cf8 50%, #c084fc 100%);
+
+      --success: #34d399;
+      --success-soft: rgba(52, 211, 153, 0.12);
+      --warning: #fbbf24;
+      --warning-soft: rgba(251, 191, 36, 0.12);
+      --danger: #fb7185;
+      --danger-soft: rgba(251, 113, 133, 0.12);
+      --purple: #a78bfa;
+      --purple-soft: rgba(167, 139, 250, 0.12);
+
+      --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.4);
+      --shadow-sm: 0 4px 20px -2px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      --shadow-md: 0 20px 40px -12px rgba(0, 0, 0, 0.7), 0 0 25px rgba(56, 189, 248, 0.08);
+      --shadow-lg: 0 32px 64px -16px rgba(0, 0, 0, 0.85);
+
+      --radius-sm: 12px;
+      --radius-md: 18px;
+      --radius-lg: 24px;
+      --sidebar-width: 278px;
+      --transition-fast: 180ms cubic-bezier(0.16, 1, 0.3, 1);
+      --transition-smooth: 350ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Light theme override if toggled */
+    body.light-theme {
+      --bg-app: #f1f5f9;
+      --bg-surface: rgba(255, 255, 255, 0.82);
+      --bg-surface-solid: #ffffff;
+      --bg-subtle: #e2e8f0;
+      --bg-elevated: #ffffff;
+
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+
+      --border-color: rgba(15, 23, 42, 0.08);
+      --border-strong: rgba(15, 23, 42, 0.15);
+      --border-glow: rgba(14, 165, 233, 0.28);
+
+      --brand-primary: #0284c7;
+      --brand-primary-hover: #0369a1;
+      --brand-soft: rgba(2, 132, 199, 0.08);
+      --brand-lavender: #7c3aed;
+      --brand-lavender-soft: rgba(124, 58, 237, 0.08);
+
+      --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.04);
+      --shadow-sm: 0 4px 16px -2px rgba(0, 0, 0, 0.06);
+      --shadow-md: 0 16px 36px -8px rgba(0, 0, 0, 0.1);
+      --shadow-lg: 0 28px 56px -12px rgba(0, 0, 0, 0.16);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-app);
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(56, 189, 248, 0.09) 0px, transparent 48%),
+        radial-gradient(circle at 88% 15%, rgba(167, 139, 250, 0.08) 0px, transparent 45%),
+        radial-gradient(circle at 50% 90%, rgba(34, 211, 238, 0.06) 0px, transparent 55%),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.01) 0%, rgba(0, 0, 0, 0.03) 100%);
+      color: var(--text-primary);
+      line-height: 1.55;
+      overflow-x: hidden;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color var(--transition-smooth), color var(--transition-smooth);
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      letter-spacing: -0.03em;
+    }
+
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Scroll Progress Indicator */
+    #scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2.5px;
+      width: 0%;
+      background: var(--accent-gradient);
+      z-index: 9999;
+      box-shadow: 0 0 12px var(--brand-primary);
+      transition: width 80ms linear;
+    }
+
+    /* Futuristic Ambient Glow Orbs */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .ambient-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(110px);
+      opacity: 0.38;
+      will-change: transform;
+    }
+    .orb-1 {
+      width: 580px;
+      height: 580px;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.22), rgba(129, 140, 248, 0.12) 55%, transparent 75%);
+      top: -180px;
+      right: -100px;
+      animation: floatOrb1 16s ease-in-out infinite alternate;
+    }
+    .orb-2 {
+      width: 520px;
+      height: 520px;
+      background: radial-gradient(circle, rgba(167, 139, 250, 0.18), rgba(34, 211, 238, 0.09) 55%, transparent 75%);
+      bottom: -150px;
+      left: 12%;
+      animation: floatOrb2 20s ease-in-out infinite alternate;
+    }
+
+    @keyframes floatOrb1 {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(-45px, 50px) scale(1.08); }
+    }
+    @keyframes floatOrb2 {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(55px, -40px) scale(1.12); }
+    }
+
+    /* App Layout Shell */
+    .app-shell {
+      display: flex;
+      min-height: 100vh;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ==========================================================================
+       RAYCAST / LINEAR INSPIRED SIDEBAR
+       ========================================================================== */
+    .sidebar {
+      width: var(--sidebar-width);
+      background: var(--bg-surface);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border-right: 1px solid var(--border-color);
+      padding: 26px 16px;
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      z-index: 100;
+      transition: transform var(--transition-smooth);
+    }
+
+    .brand-header {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      padding: 4px 10px 24px;
+      border-bottom: 1px solid var(--border-color);
+      margin-bottom: 20px;
+    }
+
+    .brand-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: var(--brand-gradient);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-weight: 800;
+      font-size: 1.1rem;
+      box-shadow: 0 10px 24px -4px rgba(56, 189, 248, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+      flex-shrink: 0;
+      position: relative;
+    }
+
+    .brand-title {
+      font-size: 1.22rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.1;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .brand-pro-tag {
+      font-size: 0.6rem;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: var(--brand-lavender-soft);
+      color: var(--brand-lavender);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .brand-sub {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-top: 3px;
+    }
+
+    .nav-section-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--text-muted);
+      padding: 0 12px 8px;
+    }
+
+    .nav-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      flex: 1;
+    }
+
+    .nav-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.89rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      position: relative;
+      transition: all var(--transition-fast);
+    }
+
+    .nav-icon {
+      width: 22px;
+      height: 22px;
+      display: inline-grid;
+      place-items: center;
+      font-size: 1rem;
+      border-radius: 7px;
+      transition: transform var(--transition-fast);
+    }
+
+    .nav-btn:hover {
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      transform: translateX(3px);
+    }
+
+    .nav-btn:hover .nav-icon {
+      transform: scale(1.1);
+    }
+
+    .nav-btn.active {
+      background: linear-gradient(90deg, var(--brand-soft) 0%, rgba(167, 139, 250, 0.06) 100%);
+      color: var(--brand-primary);
+      border-color: rgba(56, 189, 248, 0.22);
+      box-shadow: var(--shadow-xs);
+    }
+
+    .nav-btn.active::before {
+      content: "";
+      position: absolute;
+      left: -1px;
+      top: 20%;
+      bottom: 20%;
+      width: 3.5px;
+      border-radius: 0 4px 4px 0;
+      background: var(--accent-gradient);
+      box-shadow: 0 0 10px var(--brand-primary);
+    }
+
+    .nav-badge {
+      margin-left: auto;
+      font-size: 0.71rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .sidebar-footer {
+      padding-top: 16px;
+      border-top: 1px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .tz-card {
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Main Content Area */
+    .main-area {
+      flex: 1;
+      margin-left: var(--sidebar-width);
+      padding: 32px 40px 80px;
+      max-width: 100%;
+      width: calc(100% - var(--sidebar-width));
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 32px;
+      flex-wrap: wrap;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface-solid);
+      color: var(--text-primary);
+      cursor: pointer;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .page-heading h1 {
+      font-size: 1.85rem;
+      font-weight: 800;
+      letter-spacing: -0.035em;
+    }
+    .page-heading p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* ==========================================================================
+       CARDS & TRANSLUCENT GLASS PANELS
+       ========================================================================== */
+    .card {
+      background: var(--bg-surface);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 26px;
+      box-shadow: var(--shadow-sm);
+      position: relative;
+      overflow: hidden;
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast), border-color var(--transition-fast);
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.12), transparent);
+      pointer-events: none;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--border-strong);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .card-title {
+      font-size: 1.06rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      letter-spacing: -0.02em;
+    }
+
+    /* ==========================================================================
+       SIGNATURE HERO NEXT EXAM COUNTDOWN
+       ========================================================================== */
+    .hero-countdown {
+      background: var(--brand-gradient);
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 34px 38px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 24px 60px -14px rgba(4, 7, 14, 0.8), 0 0 35px rgba(56, 189, 248, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 32px;
+      align-items: center;
+      margin-bottom: 28px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-countdown::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 85% 15%, rgba(34, 211, 238, 0.3), transparent 50%),
+                  radial-gradient(circle at 15% 85%, rgba(167, 139, 250, 0.25), transparent 45%);
+      pointer-events: none;
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(10px);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 14px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .live-pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #22d3ee;
+      box-shadow: 0 0 12px #22d3ee;
+      animation: pulseDot 1.8s infinite ease-in-out;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.45); opacity: 0.65; }
+    }
+
+    .hero-countdown h2 {
+      font-size: 2.1rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+      letter-spacing: -0.035em;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    .countdown-boxes {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .cd-unit {
+      background: rgba(4, 7, 14, 0.48);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 18px;
+      padding: 16px 8px;
+      text-align: center;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15), 0 8px 24px rgba(0, 0, 0, 0.3);
+      transition: transform var(--transition-fast), border-color var(--transition-fast);
+    }
+
+    .cd-unit:hover {
+      transform: translateY(-2px);
+      border-color: rgba(34, 211, 238, 0.5);
+    }
+
+    .cd-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.78rem;
+      font-weight: 700;
+      display: block;
+      line-height: 1.1;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    }
+
+    .cd-label {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      opacity: 0.84;
+      margin-top: 6px;
+      display: block;
+    }
+
+    /* Grid Systems */
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      margin-bottom: 28px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+      margin-bottom: 28px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-bottom: 26px;
+    }
+
+    /* Stat KPI Cards & Custom Circular Rings */
+    .kpi-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      position: relative;
+    }
+    .kpi-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    .kpi-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-size: 1.05rem;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    }
+    .kpi-ring-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .ring-wrap {
+      position: relative;
+      width: 60px;
+      height: 60px;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+    }
+    .ring-wrap svg {
+      transform: rotate(-90deg);
+      width: 60px;
+      height: 60px;
+    }
+    .ring-bg {
+      fill: none;
+      stroke: var(--bg-subtle);
+      stroke-width: 5.5;
+    }
+    .ring-progress {
+      fill: none;
+      stroke: var(--brand-primary);
+      stroke-width: 5.5;
+      stroke-linecap: round;
+      transition: stroke-dashoffset 650ms cubic-bezier(0.16, 1, 0.3, 1), stroke 300ms ease;
+    }
+    .ring-label {
+      position: absolute;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+    .kpi-val {
+      font-size: 1.82rem;
+      font-weight: 800;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      letter-spacing: -0.035em;
+      line-height: 1.15;
+    }
+    .kpi-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+      white-space: nowrap;
+    }
+    .btn:active {
+      transform: scale(0.97);
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #38bdf8 0%, #0284c7 100%);
+      color: #04070e;
+      box-shadow: 0 8px 20px -4px rgba(56, 189, 248, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      font-weight: 700;
+    }
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #7dd3fc 0%, #0ea5e9 100%);
+      transform: translateY(-1px);
+      box-shadow: 0 12px 26px -4px rgba(56, 189, 248, 0.55);
+    }
+    .btn-secondary {
+      background: var(--bg-surface-solid);
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-xs);
+    }
+    .btn-secondary:hover {
+      background: var(--bg-subtle);
+      border-color: var(--border-glow);
+      transform: translateY(-1px);
+    }
+    .btn-danger {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border-color: rgba(251, 113, 133, 0.2);
+    }
+    .btn-danger:hover {
+      background: var(--danger);
+      color: #fff;
+    }
+    .btn-success {
+      background: var(--success-soft);
+      color: var(--success);
+      border-color: rgba(52, 211, 153, 0.2);
+    }
+    .btn-success:hover {
+      background: var(--success);
+      color: #04070e;
+    }
+    .btn-sm {
+      padding: 6px 14px;
+      font-size: 0.78rem;
+    }
+    .btn-icon {
+      padding: 7px;
+      min-width: 36px;
+      min-height: 36px;
+    }
+
+    /* Badges & Status Pills */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.73rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+    .badge-ready { background: var(--success-soft); color: var(--success); border: 1px solid rgba(52, 211, 153, 0.2); }
+    .badge-ontrack { background: var(--brand-soft); color: var(--brand-primary); border: 1px solid rgba(56, 189, 248, 0.2); }
+    .badge-attention { background: var(--warning-soft); color: var(--warning); border: 1px solid rgba(251, 191, 36, 0.2); }
+    .badge-critical { background: var(--danger-soft); color: var(--danger); border: 1px solid rgba(251, 113, 133, 0.2); }
+    .badge-purple { background: var(--purple-soft); color: var(--purple); border: 1px solid rgba(167, 139, 250, 0.2); }
+    .badge-neutral { background: var(--bg-subtle); color: var(--text-secondary); border: 1px solid var(--border-color); }
+
+    /* Progress Bars */
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--bg-subtle);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+    }
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--accent-gradient);
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.35);
+      transition: width 650ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .progress-fill.success { background: linear-gradient(90deg, #34d399, #059669); box-shadow: 0 0 10px rgba(52, 211, 153, 0.35); }
+    .progress-fill.warning { background: linear-gradient(90deg, #fbbf24, #d97706); box-shadow: 0 0 10px rgba(251, 191, 36, 0.35); }
+    .progress-fill.danger { background: linear-gradient(90deg, #fb7185, #e11d48); box-shadow: 0 0 10px rgba(251, 113, 133, 0.35); }
+
+    /* Forms & Inputs */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+      align-items: end;
+    }
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .form-group label {
+      font-size: 0.77rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      letter-spacing: 0.01em;
+    }
+    .input, .select {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface-solid);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.88rem;
+      transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+    }
+    .input:focus, .select:focus {
+      outline: none;
+      border-color: var(--brand-primary);
+      box-shadow: 0 0 0 3.5px var(--brand-soft), 0 0 15px rgba(56, 189, 248, 0.2);
+    }
+
+    /* Section Views */
+    .view-section {
+      display: none;
+      animation: sectionFadeIn 320ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .view-section.active {
+      display: block;
+    }
+    @keyframes sectionFadeIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Scroll Reveal Animation */
+    .reveal-item {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 550ms cubic-bezier(0.16, 1, 0.3, 1), transform 550ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal-item.will-animate {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+    .reveal-item.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Lists & Interactive Rows */
+    .item-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .list-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 15px 18px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-surface-solid);
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-xs);
+      transition: all var(--transition-fast);
+      flex-wrap: wrap;
+    }
+    .list-row:hover {
+      border-color: var(--border-glow);
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-sm);
+    }
+    .list-row.completed-row {
+      opacity: 0.68;
+    }
+
+    /* Custom Animated Checkmark */
+    .check-btn {
+      width: 25px;
+      height: 25px;
+      border-radius: 8px;
+      border: 2px solid var(--border-strong);
+      background: transparent;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      color: #04070e;
+      flex-shrink: 0;
+      transition: all 220ms cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .check-btn:hover {
+      border-color: var(--brand-primary);
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.3);
+    }
+    .check-btn.checked {
+      background: var(--success);
+      border-color: var(--success);
+      transform: scale(1.1);
+      box-shadow: 0 0 14px rgba(52, 211, 153, 0.5);
+    }
+    .check-btn svg {
+      width: 14px;
+      height: 14px;
+      stroke-dasharray: 24;
+      stroke-dashoffset: 24;
+      transition: stroke-dashoffset 240ms ease;
+    }
+    .check-btn.checked svg {
+      stroke-dashoffset: 0;
+    }
+
+    /* Alert Banner Items */
+    .alert-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 13px 16px;
+      border-radius: var(--radius-sm);
+      border-left: 3.5px solid var(--brand-primary);
+      background: var(--bg-surface-solid);
+      border-top: 1px solid var(--border-color);
+      border-right: 1px solid var(--border-color);
+      border-bottom: 1px solid var(--border-color);
+      font-size: 0.86rem;
+      line-height: 1.5;
+    }
+    .alert-item.danger { border-left-color: var(--danger); background: var(--danger-soft); }
+    .alert-item.warning { border-left-color: var(--warning); background: var(--warning-soft); }
+    .alert-item.info { border-left-color: var(--brand-primary); background: var(--brand-soft); }
+
+    /* Calendar Grid */
+    .calendar-header-row {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+      margin-bottom: 8px;
+      text-align: center;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+    }
+    .cal-cell {
+      min-height: 90px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+      background: var(--bg-surface-solid);
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+    }
+    .cal-cell:hover {
+      border-color: var(--brand-primary);
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-xs);
+    }
+    .cal-cell.empty {
+      background: transparent;
+      border-color: transparent;
+      cursor: default;
+      box-shadow: none;
+    }
+    .cal-cell.today {
+      border: 2px solid var(--brand-primary);
+      background: var(--brand-soft);
+      box-shadow: 0 0 15px rgba(56, 189, 248, 0.2);
+    }
+    .cal-day-num {
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+    .cal-dot-tag {
+      font-size: 0.66rem;
+      font-weight: 600;
+      padding: 2px 6px;
+      border-radius: 5px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Heatmap */
+    .heatmap-grid {
+      display: grid;
+      grid-template-columns: repeat(14, 1fr);
+      gap: 6px;
+    }
+    .heat-cell {
+      aspect-ratio: 1;
+      border-radius: 6px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      transition: transform 150ms ease;
+    }
+    .heat-cell:hover { transform: scale(1.2); }
+    .heat-l1 { background: rgba(56, 189, 248, 0.28); border-color: rgba(56, 189, 248, 0.4); }
+    .heat-l2 { background: rgba(56, 189, 248, 0.55); border-color: rgba(56, 189, 248, 0.6); }
+    .heat-l3 { background: rgba(129, 140, 248, 0.82); }
+    .heat-l4 { background: #38bdf8; box-shadow: 0 0 10px rgba(56, 189, 248, 0.6); }
+
+    /* Pomodoro Display */
+    .pomo-display {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 3.2rem;
+      font-weight: 700;
+      text-align: center;
+      padding: 20px 0;
+      background: var(--accent-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 2px 15px rgba(56, 189, 248, 0.25));
+    }
+
+    /* Bar Chart */
+    .bar-chart {
+      display: flex;
+      align-items: flex-end;
+      gap: 12px;
+      height: 170px;
+      padding-top: 20px;
+    }
+    .bar-col {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      height: 100%;
+      justify-content: flex-end;
+    }
+    .bar-fill {
+      width: 100%;
+      max-width: 38px;
+      border-radius: 8px 8px 4px 4px;
+      background: var(--accent-gradient);
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.3);
+      transition: height 650ms cubic-bezier(0.16, 1, 0.3, 1);
+      min-height: 4px;
+    }
+    .bar-label {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    /* Modal & Toast Notification */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 7, 14, 0.76);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 16px;
+    }
+    .modal-backdrop.open {
+      display: flex;
+      animation: sectionFadeIn 200ms ease;
+    }
+    .modal-box {
+      background: var(--bg-surface-solid);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 28px;
+      width: 100%;
+      max-width: 480px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .toast-container {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      z-index: 2000;
+      max-width: 360px;
+    }
+    .toast {
+      background: #090e1a;
+      color: #f8fafc;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 13px 18px;
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg), 0 0 20px rgba(56, 189, 248, 0.15);
+      animation: sectionFadeIn 220ms ease;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 24px;
+      color: var(--text-muted);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+      background: rgba(56, 189, 248, 0.02);
+    }
+    .empty-state h4 {
+      color: var(--text-primary);
+      margin-bottom: 6px;
+      font-size: 1rem;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1120px) {
+      .grid-4 { grid-template-columns: repeat(2, 1fr); }
+      .hero-countdown { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 860px) {
+      .sidebar {
+        transform: translateX(-100%);
+        box-shadow: var(--shadow-lg);
+      }
+      .sidebar.open {
+        transform: translateX(0);
+      }
+      .main-area {
+        margin-left: 0;
+        width: 100%;
+        padding: 20px 16px 64px;
+      }
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+      .grid-2, .grid-3 {
+        grid-template-columns: 1fr;
+      }
+      .cal-cell {
+        min-height: 65px;
+        padding: 5px;
+      }
+      .hero-countdown {
+        padding: 26px 20px;
+      }
+      .hero-countdown h2 {
+        font-size: 1.6rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="scroll-progress"></div>
+
+  <!-- Ambient Parallax Layer -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-orb orb-1" data-parallax="0.08"></div>
+    <div class="ambient-orb orb-2" data-parallax="-0.06"></div>
+  </div>
+
+  <div class="app-shell">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar" aria-label="Primary Navigation">
+      <div class="brand-header">
+        <div class="brand-logo">BR</div>
+        <div>
+          <div class="brand-title">BoardReady <span class="brand-pro-tag">11–12</span></div>
+          <div class="brand-sub">Command Center</div>
+        </div>
+      </div>
+
+      <div class="nav-section-label">Workspace</div>
+      <ul class="nav-list" id="nav-list">
+        <li>
+          <button class="nav-btn active" data-view="dashboard">
+            <span class="nav-icon">📊</span> Dashboard
+          </button>
+        </li>
+        <li>
+          <button class="nav-btn" data-view="exams">
+            <span class="nav-icon">🎯</span> Examinations
+          </button>
+        </li>
+        <li>
+          <button class="nav-btn" data-view="planner">
+            <span class="nav-icon">⚡</span> Study Planner
+            <span class="nav-badge" id="nav-alert-count">0</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-btn" data-view="subjects">
+            <span class="nav-icon">📚</span> Subjects &amp; Chapters
+          </button>
+        </li>
+        <li>
+          <button class="nav-btn" data-view="calendar">
+            <span class="nav-icon">🗓️</span> Calendar
+          </button>
+        </li>
+        <li>
+          <button class="nav-btn" data-view="analytics">
+            <span class="nav-icon">📈</span> Analytics &amp; Simulator
+          </button>
+        </li>
+        <li>
+          <button class="nav-btn" data-view="settings">
+            <span class="nav-icon">⚙️</span> Settings &amp; Backup
+          </button>
+        </li>
+      </ul>
+
+      <div class="sidebar-footer">
+        <div class="tz-card">
+          <span>Timezone</span>
+          <strong id="tz-indicator" style="color: var(--text-primary);">Asia/Kolkata (IST)</strong>
+        </div>
+        <button class="btn btn-secondary btn-sm" id="theme-toggle-btn" style="width: 100%;">
+          🌓 Toggle Dark / Light
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="main-area">
+      <!-- Top Bar -->
+      <header class="topbar">
+        <div style="display: flex; align-items: center; gap: 12px;">
+          <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Open menu">☰</button>
+          <div class="page-heading">
+            <h1 id="view-title">Dashboard Overview</h1>
+            <p id="view-subtitle">Your live board exam command center, readiness metrics &amp; daily priorities.</p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <span class="badge badge-neutral" id="today-date-pill">Loading date...</span>
+          <button class="btn btn-primary btn-sm" data-jump="planner">⚡ Today's Plan</button>
+        </div>
+      </header>
+
+      <!-- ====================================================================
+           1. DASHBOARD VIEW
+           ==================================================================== -->
+      <section class="view-section active" id="view-dashboard">
+        <!-- Hero Live Next Exam Countdown -->
+        <div class="hero-countdown reveal-item" id="hero-countdown-card">
+          <div style="position: relative; z-index: 1;">
+            <div class="hero-pill"><span class="live-pulse-dot"></span> Next Upcoming Board Examination</div>
+            <h2 id="hero-exam-title">No Upcoming Exam Scheduled</h2>
+            <p id="hero-exam-meta" style="opacity: 0.9; font-size: 0.94rem;">
+              Add your board exam dates or load the CBSE Class 12 sample schedule in Examinations.
+            </p>
+            <div id="hero-gap-warning" style="margin-top: 14px; font-size: 0.82rem;"></div>
+          </div>
+          <div class="countdown-boxes" aria-live="polite">
+            <div class="cd-unit">
+              <span class="cd-num" id="cd-days">--</span>
+              <span class="cd-label">Days</span>
+            </div>
+            <div class="cd-unit">
+              <span class="cd-num" id="cd-hours">--</span>
+              <span class="cd-label">Hours</span>
+            </div>
+            <div class="cd-unit">
+              <span class="cd-num" id="cd-mins">--</span>
+              <span class="cd-label">Minutes</span>
+            </div>
+            <div class="cd-unit">
+              <span class="cd-num" id="cd-secs">--</span>
+              <span class="cd-label">Seconds</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- KPI Summary Row with Circular Progress Rings -->
+        <div class="grid-4">
+          <div class="card kpi-card reveal-item">
+            <div class="kpi-top">
+              <span>Overall Syllabus</span>
+              <span class="kpi-icon" style="background: var(--brand-soft); color: var(--brand-primary);">📘</span>
+            </div>
+            <div class="kpi-ring-row">
+              <div class="ring-wrap">
+                <svg viewBox="0 0 60 60">
+                  <circle class="ring-bg" cx="30" cy="30" r="24"></circle>
+                  <circle class="ring-progress" id="kpi-syllabus-ring" cx="30" cy="30" r="24" stroke-dasharray="150.8" stroke-dashoffset="150.8"></circle>
+                </svg>
+                <span class="ring-label" id="kpi-syllabus-ring-txt">0%</span>
+              </div>
+              <div>
+                <div class="kpi-val" id="kpi-syllabus-pct">0%</div>
+                <div class="kpi-sub" id="kpi-syllabus-sub">0 of 0 chapters</div>
+              </div>
+            </div>
+            <div class="progress-track"><div class="progress-fill" id="kpi-syllabus-bar" style="width: 0%;"></div></div>
+          </div>
+
+          <div class="card kpi-card reveal-item">
+            <div class="kpi-top">
+              <span>Avg. Readiness Score</span>
+              <span class="kpi-icon" style="background: var(--success-soft); color: var(--success);">🛡️</span>
+            </div>
+            <div class="kpi-ring-row">
+              <div class="ring-wrap">
+                <svg viewBox="0 0 60 60">
+                  <circle class="ring-bg" cx="30" cy="30" r="24"></circle>
+                  <circle class="ring-progress" id="kpi-readiness-ring" cx="30" cy="30" r="24" stroke-dasharray="150.8" stroke-dashoffset="150.8" style="stroke: var(--success);"></circle>
+                </svg>
+                <span class="ring-label" id="kpi-readiness-ring-txt">0</span>
+              </div>
+              <div>
+                <div class="kpi-val" id="kpi-readiness-avg">0 / 100</div>
+                <div class="kpi-sub" id="kpi-readiness-status">Add subjects to evaluate</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card kpi-card reveal-item">
+            <div class="kpi-top">
+              <span>Pending &amp; Overdue</span>
+              <span class="kpi-icon" style="background: var(--warning-soft); color: var(--warning);">⏳</span>
+            </div>
+            <div class="kpi-val" id="kpi-pending-count">0</div>
+            <div class="kpi-sub" id="kpi-overdue-sub">0 overdue deadlines</div>
+          </div>
+
+          <div class="card kpi-card reveal-item">
+            <div class="kpi-top">
+              <span>Focus &amp; Revisions</span>
+              <span class="kpi-icon" style="background: var(--purple-soft); color: var(--purple);">🔥</span>
+            </div>
+            <div class="kpi-val" id="kpi-focus-count">0</div>
+            <div class="kpi-sub" id="kpi-revision-sub">0 revisions due today</div>
+          </div>
+        </div>
+
+        <!-- Smart Alerts & Today's Top Tasks -->
+        <div class="grid-2">
+          <div class="card reveal-item">
+            <div class="card-header">
+              <h3 class="card-title">🚨 Smart Alerts &amp; Exam Gap Warnings</h3>
+              <span class="badge badge-critical" id="alerts-badge">0 Active</span>
+            </div>
+            <div class="item-list" id="dashboard-alerts-list"></div>
+          </div>
+
+          <div class="card reveal-item">
+            <div class="card-header">
+              <h3 class="card-title">⚡ Today's Priority Study Queue</h3>
+              <button class="btn btn-secondary btn-sm" data-jump="planner">Open Full Planner</button>
+            </div>
+            <div class="item-list" id="dashboard-today-tasks"></div>
+          </div>
+        </div>
+
+        <!-- Subject Readiness & Upcoming Academic Dates -->
+        <div class="grid-2">
+          <div class="card reveal-item">
+            <div class="card-header">
+              <h3 class="card-title">📊 Subject Readiness &amp; Progress</h3>
+              <button class="btn btn-secondary btn-sm" data-jump="subjects">Manage Syllabus</button>
+            </div>
+            <div class="item-list" id="dashboard-subject-readiness"></div>
+          </div>
+
+          <div class="card reveal-item">
+            <div class="card-header">
+              <h3 class="card-title">📌 Upcoming Important Dates</h3>
+              <button class="btn btn-secondary btn-sm" data-jump="exams">Add Event</button>
+            </div>
+            <div class="item-list" id="dashboard-important-dates"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           2. EXAMINATIONS & IMPORTANT DATES VIEW
+           ==================================================================== -->
+      <section class="view-section" id="view-exams">
+        <!-- Preset Loader Banner -->
+        <div class="card reveal-item" style="margin-bottom: 22px; border-left: 4px solid var(--warning);">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;">
+            <div>
+              <span class="badge badge-attention" style="margin-bottom: 6px;">SAMPLE DATA PRESET — NOT OFFICIAL DATES</span>
+              <h3 style="font-size: 1.04rem;">CBSE Class 12 Science/Commerce Sample Timetable</h3>
+              <p style="font-size: 0.84rem; color: var(--text-muted);">
+                Quickly populate editable sample board exam dates, subjects, chapters, and practical milestones to test or customize your schedule.
+              </p>
+            </div>
+            <button class="btn btn-primary" id="load-cbse-preset-btn">📥 Load CBSE Class 12 Sample Preset</button>
+          </div>
+        </div>
+
+        <!-- Add / Edit Examination Form -->
+        <div class="card reveal-item" style="margin-bottom: 24px;">
+          <div class="card-header">
+            <h3 class="card-title" id="exam-form-title">➕ Schedule Board Examination</h3>
+            <button class="btn btn-secondary btn-sm" id="exam-cancel-edit" style="display: none;">Cancel Edit</button>
+          </div>
+          <form id="exam-form" class="form-grid">
+            <input type="hidden" id="exam-edit-id" />
+            <div class="form-group">
+              <label for="exam-subject">Subject Name *</label>
+              <input class="input" id="exam-subject" type="text" placeholder="e.g., Physics (042)" required />
+            </div>
+            <div class="form-group">
+              <label for="exam-date">Examination Date *</label>
+              <input class="input" id="exam-date" type="date" required />
+            </div>
+            <div class="form-group">
+              <label for="exam-time">Start Time (IST) *</label>
+              <input class="input" id="exam-time" type="time" value="10:30" required />
+            </div>
+            <div class="form-group">
+              <label for="exam-notes">Board / Paper Code (Optional)</label>
+              <input class="input" id="exam-notes" type="text" placeholder="e.g., CBSE Sample Date" />
+            </div>
+            <button type="submit" class="btn btn-primary" id="exam-submit-btn">Save Examination</button>
+          </form>
+        </div>
+
+        <!-- Upcoming & Completed Examinations -->
+        <div class="grid-2">
+          <div class="card reveal-item">
+            <div class="card-header">
+              <h3 class="card-title">⏳ Upcoming Examinations (Chronological)</h3>
+              <span class="badge badge-ontrack" id="upcoming-exams-count">0</span>
+            </div>
+            <div id="exam-gap-banner" style="margin-bottom: 12px;"></div>
+            <div class="item-list" id="upcoming-exams-list"></div>
+          </div>
+
+          <div class="card reveal-item">
+            <div class="card-header">
+              <h3 class="card-title">✅ Completed Examinations</h3>
+              <span class="badge badge-ready" id="completed-exams-count">0</span>
+            </div>
+            <div class="item-list" id="completed-exams-list"></div>
+          </div>
+        </div>
+
+        <!-- Important Academic Dates Manager -->
+        <div class="card reveal-item">
+          <div class="card-header">
+            <h3 class="card-title" id="imp-date-form-title">📅 Important Academic Dates &amp; Milestones</h3>
+            <button class="btn btn-secondary btn-sm" id="imp-cancel-edit" style="display: none;">Cancel Edit</button>
+          </div>
+          <form id="imp-date-form" class="form-grid" style="margin-bottom: 20px;">
+            <input type="hidden" id="imp-edit-id" />
+            <div class="form-group">
+              <label for="imp-title">Event Title *</label>
+              <input class="input" id="imp-title" type="text" placeholder="e.g., Chemistry Practical Viva" required />
+            </div>
+            <div class="form-group">
+              <label for="imp-category">Category *</label>
+              <select class="select" id="imp-category" required>
+                <option value="Practical Exam">Practical Examination</option>
+                <option value="Admit Card">Admit Card Release</option>
+                <option value="Pre-Board">Pre-Board Examination</option>
+                <option value="Internal Assessment">Internal Assessment</option>
+                <option value="Result Declaration">Result Declaration</option>
+                <option value="Other Event">Other Academic Event</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="imp-date">Date *</label>
+              <input class="input" id="imp-date" type="date" required />
+            </div>
+            <div class="form-group">
+              <label for="imp-notes">Notes / Venue</label>
+              <input class="input" id="imp-notes" type="text" placeholder="Lab 2 / Roll No. check" />
+            </div>
+            <button type="submit" class="btn btn-primary">Save Date</button>
+          </form>
+
+          <div class="item-list" id="important-dates-list"></div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           3. TODAY — SMART STUDY PLANNER & POMODORO VIEW
+           ==================================================================== -->
+      <section class="view-section" id="view-planner">
+        <!-- Workload Capacity & Pomodoro Row -->
+        <div class="grid-2">
+          <!-- Rule-Based Workload Balancing Controls -->
+          <div class="card reveal-item">
+            <div class="card-header">
+              <h3 class="card-title">⚖️ Automatic Workload Balancer</h3>
+              <span class="badge badge-ontrack">Rule-Based Engine</span>
+            </div>
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 14px;">
+              Distributes pending chapters across available days before each exam, prioritising overdue deadlines and closest board papers without overloading your schedule.
+            </p>
+            <div class="form-grid" style="margin-bottom: 14px;">
+              <div class="form-group">
+                <label for="daily-capacity-input">Daily Chapter Capacity (1–8)</label>
+                <input class="input" id="daily-capacity-input" type="number" min="1" max="8" value="3" />
+              </div>
+              <button class="btn btn-primary" id="save-capacity-btn">Update Daily Capacity</button>
+            </div>
+            <div id="workload-summary-box" style="padding: 12px; border-radius: var(--radius-sm); background: var(--bg-subtle); font-size: 0.84rem;"></div>
+          </div>
+
+          <!-- Pomodoro Focus Timer -->
+          <div class="card reveal-item">
+            <div class="card-header">
+              <h3 class="card-title">🍅 Pomodoro Focus Timer (25m)</h3>
+              <span class="badge badge-purple" id="pomo-session-badge">0 Sessions Today</span>
+            </div>
+            <div class="form-grid" style="margin-bottom: 8px;">
+              <div class="form-group">
+                <label for="pomo-subject-select">Subject</label>
+                <select class="select" id="pomo-subject-select"></select>
+              </div>
+              <div class="form-group">
+                <label for="pomo-chapter-select">Target Chapter</label>
+                <select class="select" id="pomo-chapter-select"></select>
+              </div>
+            </div>
+            <div class="pomo-display" id="pomo-timer-text">25:00</div>
+            <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
+              <button class="btn btn-primary" id="pomo-start-btn">▶ Start Focus</button>
+              <button class="btn btn-secondary" id="pomo-pause-btn">⏸ Pause</button>
+              <button class="btn btn-secondary" id="pomo-reset-btn">↺ Reset</button>
+              <button class="btn btn-success btn-sm" id="pomo-complete-now-btn" title="Log a completed 25m session immediately">+ Log 25m</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Today's Recommended Study Tasks -->
+        <div class="card reveal-item" style="margin-bottom: 24px;">
+          <div class="card-header">
+            <h3 class="card-title">🎯 Today's Recommended Study Plan</h3>
+            <span class="badge badge-neutral" id="planner-task-count">0 Tasks</span>
+          </div>
+          <div class="item-list" id="planner-tasks-list"></div>
+        </div>
+
+        <!-- Smart Spaced Revision Cycle (1-3-7 Days) -->
+        <div class="card reveal-item">
+          <div class="card-header">
+            <h3 class="card-title">🔁 Smart Revision Cycle (1 • 3 • 7 Day Spaced Repetition)</h3>
+            <span class="badge badge-purple" id="revision-due-count">0 Due</span>
+          </div>
+          <p style="font-size: 0.84rem; color: var(--text-muted); margin-bottom: 14px;">
+            Completing any chapter automatically schedules spaced revisions 1, 3, and 7 days later to lock concepts into long-term memory.
+          </p>
+          <div class="item-list" id="revisions-list"></div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           4. SUBJECTS & CHAPTERS SYLLABUS VIEW
+           ==================================================================== -->
+      <section class="view-section" id="view-subjects">
+        <!-- Overall Syllabus Progress Bar -->
+        <div class="card reveal-item" style="margin-bottom: 22px;">
+          <div class="card-header" style="margin-bottom: 8px;">
+            <h3 class="card-title">📘 Overall Board Syllabus Completion</h3>
+            <strong id="overall-syllabus-label">0% (0 / 0 Chapters)</strong>
+          </div>
+          <div class="progress-track" style="height: 12px;">
+            <div class="progress-fill" id="overall-syllabus-bar" style="width: 0%;"></div>
+          </div>
+        </div>
+
+        <!-- Add Subject & Add Chapter Forms -->
+        <div class="grid-2">
+          <div class="card reveal-item">
+            <div class="card-header">
+              <h3 class="card-title" id="subject-form-title">➕ Add / Edit Subject</h3>
+              <button class="btn btn-secondary btn-sm" id="subject-cancel-edit" style="display: none;">Cancel</button>
+            </div>
+            <form id="subject-form" class="form-grid">
+              <input type="hidden" id="subject-edit-id" />
+              <div class="form-group">
+                <label for="subject-name">Subject Name *</label>
+                <input class="input" id="subject-name" type="text" placeholder="e.g., Mathematics" required />
+              </div>
+              <div class="form-group">
+                <label for="subject-color">Accent Color</label>
+                <input class="input" id="subject-color" type="color" value="#38bdf8" style="height: 42px; padding: 4px;" />
+              </div>
+              <button type="submit" class="btn btn-primary">Save Subject</button>
+            </form>
+          </div>
+
+          <div class="card reveal-item">
+            <div class="card-header">
+              <h3 class="card-title" id="chapter-form-title">📑 Add / Edit Chapter</h3>
+              <button class="btn btn-secondary btn-sm" id="chapter-cancel-edit" style="display: none;">Cancel</button>
+            </div>
+            <form id="chapter-form" class="form-grid">
+              <input type="hidden" id="chapter-edit-id" />
+              <div class="form-group">
+                <label for="chapter-subject">Subject *</label>
+                <select class="select" id="chapter-subject" required></select>
+              </div>
+              <div class="form-group">
+                <label for="chapter-name">Chapter / Topic Name *</label>
+                <input class="input" id="chapter-name" type="text" placeholder="e.g., Electrostatics" required />
+              </div>
+              <div class="form-group">
+                <label for="chapter-target-date">Target Date *</label>
+                <input class="input" id="chapter-target-date" type="date" required />
+              </div>
+              <button type="submit" class="btn btn-primary">Save Chapter</button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Filter & Subject Cards Container -->
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; flex-wrap: wrap; gap: 10px;">
+          <h3 style="font-size: 1.14rem;">Subject-Wise Preparation &amp; Readiness Breakdown</h3>
+          <div style="display: flex; gap: 8px;">
+            <select class="select" id="chapter-filter-status" style="width: auto;">
+              <option value="all">All Chapters</option>
+              <option value="pending">Pending Only</option>
+              <option value="overdue">Overdue Only</option>
+              <option value="completed">Completed Only</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="subjects-container" style="display: flex; flex-direction: column; gap: 20px;"></div>
+      </section>
+
+      <!-- ====================================================================
+           5. INTERACTIVE MONTHLY CALENDAR VIEW
+           ==================================================================== -->
+      <section class="view-section" id="view-calendar">
+        <div class="grid-2" style="grid-template-columns: 1.6fr 1fr;">
+          <div class="card reveal-item">
+            <div class="card-header">
+              <h3 class="card-title" id="calendar-month-label">Month Year</h3>
+              <div style="display: flex; gap: 8px;">
+                <button class="btn btn-secondary btn-sm" id="cal-prev-btn">◀ Prev</button>
+                <button class="btn btn-secondary btn-sm" id="cal-today-btn">Today</button>
+                <button class="btn btn-secondary btn-sm" id="cal-next-btn">Next ▶</button>
+              </div>
+            </div>
+
+            <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; font-size: 0.74rem;">
+              <span class="badge badge-critical">🎯 Board Exam</span>
+              <span class="badge badge-attention">🧪 Practical / Pre-Board</span>
+              <span class="badge badge-ontrack">📑 Chapter Deadline</span>
+              <span class="badge badge-purple">🔁 Revision</span>
+            </div>
+
+            <div class="calendar-header-row">
+              <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
+            </div>
+            <div class="calendar-grid" id="calendar-grid"></div>
+          </div>
+
+          <div class="card reveal-item">
+            <div class="card-header">
+              <h3 class="card-title" id="cal-selected-date-title">📌 Selected Day Events</h3>
+            </div>
+            <div class="item-list" id="cal-day-details">
+              <div class="empty-state">
+                <h4>Click any date on the calendar</h4>
+                <p>View scheduled examinations, chapter targets, practicals, and revision sessions.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           6. ANALYTICS, HEATMAP & WHAT-IF SIMULATOR VIEW
+           ==================================================================== -->
+      <section class="view-section" id="view-analytics">
+        <!-- Weekly Analytics KPIs -->
+        <div class="grid-4">
+          <div class="card kpi-card reveal-item">
+            <div class="kpi-top"><span>Completed (Last 7d)</span><span>✅</span></div>
+            <div class="kpi-val" id="ana-week-chapters">0</div>
+            <div class="kpi-sub">Chapters finished this week</div>
+          </div>
+          <div class="card kpi-card reveal-item">
+            <div class="kpi-top"><span>Focus Time (Last 7d)</span><span>⏱️</span></div>
+            <div class="kpi-val" id="ana-week-minutes">0m</div>
+            <div class="kpi-sub" id="ana-week-sessions">0 Pomodoro sessions</div>
+          </div>
+          <div class="card kpi-card reveal-item">
+            <div class="kpi-top"><span>Revisions Done</span><span>🔁</span></div>
+            <div class="kpi-val" id="ana-revisions-done">0</div>
+            <div class="kpi-sub" id="ana-revisions-rate">0% completion rate</div>
+          </div>
+          <div class="card kpi-card reveal-item">
+            <div class="kpi-top"><span>Pending Syllabus</span><span>📚</span></div>
+            <div class="kpi-val" id="ana-pending-total">0</div>
+            <div class="kpi-sub">Remaining chapters across subjects</div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <!-- 28-Day Preparation Heatmap -->
+          <div class="card reveal-item">
+            <div class="card-header">
+              <h3 class="card-title">🟩 28-Day Study Activity Heatmap</h3>
+              <span class="badge badge-ontrack">Chapters + Revisions + Focus</span>
+            </div>
+            <p style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 14px;">
+              Each square tracks daily completed chapters, spaced revisions, and Pomodoro focus sessions over the last 4 weeks.
+            </p>
+            <div class="heatmap-grid" id="activity-heatmap"></div>
+            <div style="display: flex; align-items: center; justify-content: flex-end; gap: 6px; margin-top: 12px; font-size: 0.74rem; color: var(--text-muted);">
+              <span>Less</span>
+              <span class="heat-cell" style="width: 14px; height: 14px;"></span>
+              <span class="heat-cell heat-l1" style="width: 14px; height: 14px;"></span>
+              <span class="heat-cell heat-l2" style="width: 14px; height: 14px;"></span>
+              <span class="heat-cell heat-l3" style="width: 14px; height: 14px;"></span>
+              <span class="heat-cell heat-l4" style="width: 14px; height: 14px;"></span>
+              <span>More</span>
+            </div>
+          </div>
+
+          <!-- Weekly Trend Bar Chart -->
+          <div class="card reveal-item">
+            <div class="card-header">
+              <h3 class="card-title">📊 Last 7 Days Preparation Trend</h3>
+              <span class="badge badge-neutral">Daily Activity Units</span>
+            </div>
+            <div class="bar-chart" id="weekly-bar-chart"></div>
+          </div>
+        </div>
+
+        <!-- What-If Syllabus Completion Simulator -->
+        <div class="card reveal-item" style="margin-bottom: 22px;">
+          <div class="card-header">
+            <h3 class="card-title">🔮 What-If Syllabus Completion Simulator</h3>
+            <span class="badge badge-attention">ESTIMATE ONLY — NOT A GUARANTEE</span>
+          </div>
+          <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 14px;">
+            Simulate how your daily chapter completion pace affects your finish date compared against your upcoming board exams.
+          </p>
+          <div class="form-grid" style="margin-bottom: 16px;">
+            <div class="form-group">
+              <label for="sim-pace-input">Simulated Chapters Per Day</label>
+              <input class="input" id="sim-pace-input" type="number" step="0.5" min="0" max="15" value="2" />
+            </div>
+            <button class="btn btn-primary" id="run-sim-btn">Run Simulation</button>
+          </div>
+          <div id="simulator-output" style="padding: 16px; border-radius: var(--radius-sm); background: var(--bg-subtle);"></div>
+        </div>
+
+        <!-- Recent Focus Session History -->
+        <div class="card reveal-item">
+          <div class="card-header">
+            <h3 class="card-title">⏱️ Recent Pomodoro Focus History</h3>
+          </div>
+          <div class="item-list" id="focus-history-list"></div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           7. SETTINGS, JSON BACKUP & RESET VIEW
+           ==================================================================== -->
+      <section class="view-section" id="view-settings">
+        <div class="grid-2">
+          <div class="card reveal-item">
+            <div class="card-header">
+              <h3 class="card-title">💾 JSON Backup &amp; Restore</h3>
+            </div>
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 16px;">
+              Export all your BoardReady examinations, syllabus chapters, revision cycles, and focus history to a portable JSON file, or restore from an existing backup.
+            </p>
+            <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+              <button class="btn btn-primary" id="export-json-btn">⬇️ Export Data (.json)</button>
+              <label class="btn btn-secondary" for="import-json-input" style="cursor: pointer;">
+                ⬆️ Import Backup (.json)
+              </label>
+              <input type="file" id="import-json-input" accept=".json,application/json" style="display: none;" />
+            </div>
+          </div>
+
+          <div class="card reveal-item" style="border-color: rgba(251, 113, 133, 0.3);">
+            <div class="card-header">
+              <h3 class="card-title" style="color: var(--danger);">⚠️ Reset Application Data</h3>
+            </div>
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 16px;">
+              Clear all stored examinations, subjects, chapters, revisions, and Pomodoro logs from browser storage. This action cannot be undone unless you have exported a JSON backup.
+            </p>
+            <button class="btn btn-danger" id="reset-all-btn">🗑️ Reset All Data</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Custom Confirmation Modal -->
+  <div class="modal-backdrop" id="confirm-modal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <h3 id="modal-title" style="margin-bottom: 8px;">Confirm Action</h3>
+      <p id="modal-message" style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 20px;"></p>
+      <div style="display: flex; justify-content: flex-end; gap: 10px;">
+        <button class="btn btn-secondary" id="modal-cancel-btn">Cancel</button>
+        <button class="btn btn-danger" id="modal-confirm-btn">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <script>
+    /* ==========================================================================
+       BOARDREADY — APPLICATION LOGIC & STATE ENGINE (app.js)
+       ========================================================================== */
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'boardready_senior_track_v1';
+
+      function getDefaultState() {
+        return {
+          exams: [],
+          importantDates: [],
+          subjects: [],
+          chapters: [],
+          revisions: [],
+          focusSessions: [],
+          settings: {
+            dailyCapacity: 3,
+            darkTheme: true
+          }
+        };
+      }
+
+      let state = loadState();
+      let currentView = 'dashboard';
+      let calendarCursor = new Date();
+      let selectedCalDateStr = getTodayISO();
+      let confirmCallback = null;
+
+      let pomoSecondsLeft = 25 * 60;
+      let pomoInterval = null;
+      let pomoRunning = false;
+
+      function getTodayISO() {
+        const now = new Date();
+        const y = now.getFullYear();
+        const m = String(now.getMonth() + 1).padStart(2, '0');
+        const d = String(now.getDate()).padStart(2, '0');
+        return `${y}-${m}-${d}`;
+      }
+
+      function addDaysISO(isoDate, daysToAdd) {
+        const [y, m, d] = isoDate.split('-').map(Number);
+        const dt = new Date(y, m - 1, d);
+        dt.setDate(dt.getDate() + daysToAdd);
+        const ny = dt.getFullYear();
+        const nm = String(dt.getMonth() + 1).padStart(2, '0');
+        const nd = String(dt.getDate()).padStart(2, '0');
+        return `${ny}-${nm}-${nd}`;
+      }
+
+      function diffDaysFromToday(isoDate) {
+        if (!isoDate || typeof isoDate !== 'string') return 0;
+        const today = new Date(getTodayISO() + 'T00:00:00');
+        const target = new Date(isoDate + 'T00:00:00');
+        if (isNaN(target.getTime())) return 0;
+        return Math.round((target - today) / (1000 * 60 * 60 * 24));
+      }
+
+      function formatReadableDate(isoDate) {
+        if (!isoDate) return '';
+        const dt = new Date(isoDate + 'T00:00:00');
+        if (isNaN(dt.getTime())) return isoDate;
+        return dt.toLocaleDateString('en-IN', {
+          weekday: 'short',
+          day: 'numeric',
+          month: 'short',
+          year: 'numeric'
+        });
+      }
+
+      function escapeHTML(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#039;');
+      }
+
+      function generateId(prefix) {
+        return `${prefix}_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return seedInitialDemoIfEmpty();
+          const parsed = JSON.parse(raw);
+          if (!parsed || typeof parsed !== 'object') return getDefaultState();
+          return {
+            exams: Array.isArray(parsed.exams) ? parsed.exams : [],
+            importantDates: Array.isArray(parsed.importantDates) ? parsed.importantDates : [],
+            subjects: Array.isArray(parsed.subjects) ? parsed.subjects : [],
+            chapters: Array.isArray(parsed.chapters) ? parsed.chapters : [],
+            revisions: Array.isArray(parsed.revisions) ? parsed.revisions : [],
+            focusSessions: Array.isArray(parsed.focusSessions) ? parsed.focusSessions : [],
+            settings: {
+              dailyCapacity: Number(parsed.settings?.dailyCapacity) || 3,
+              darkTheme: parsed.settings?.darkTheme !== undefined ? Boolean(parsed.settings?.darkTheme) : true
+            }
+          };
+        } catch (err) {
+          console.warn('Corrupted localStorage data recovered:', err);
+          return getDefaultState();
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (err) {
+          showToast('Storage warning: Unable to save changes locally.');
+        }
+      }
+
+      function seedInitialDemoIfEmpty() {
+        const today = getTodayISO();
+        const sPhys = 'sub_phys';
+        const sChem = 'sub_chem';
+        const sMath = 'sub_math';
+
+        const initial = {
+          exams: [
+            { id: 'ex_1', subject: 'Physics (Sample)', date: addDaysISO(today, 14), time: '10:30', notes: 'CBSE Class 12 Sample Date — Not Official' },
+            { id: 'ex_2', subject: 'Chemistry (Sample)', date: addDaysISO(today, 18), time: '10:30', notes: 'CBSE Class 12 Sample Date — Not Official' },
+            { id: 'ex_3', subject: 'Mathematics (Sample)', date: addDaysISO(today, 21), time: '10:30', notes: 'CBSE Class 12 Sample Date — Not Official' }
+          ],
+          importantDates: [
+            { id: 'imp_1', title: 'Physics & Chemistry Board Practicals (Sample)', category: 'Practical Exam', date: addDaysISO(today, 4), notes: 'School Science Block • Carry lab manual' },
+            { id: 'imp_2', title: 'Board Admit Card Release Window (Sample)', category: 'Admit Card', date: addDaysISO(today, 7), notes: 'Collect signed copy from class teacher' }
+          ],
+          subjects: [
+            { id: sPhys, name: 'Physics', color: '#38bdf8' },
+            { id: sChem, name: 'Chemistry', color: '#34d399' },
+            { id: sMath, name: 'Mathematics', color: '#a78bfa' }
+          ],
+          chapters: [
+            { id: 'ch_1', subjectId: sPhys, name: 'Electrostatics & Capacitance', targetDate: addDaysISO(today, -2), completed: true, completedDate: addDaysISO(today, -2) },
+            { id: 'ch_2', subjectId: sPhys, name: 'Current Electricity', targetDate: addDaysISO(today, -1), completed: false, completedDate: null },
+            { id: 'ch_3', subjectId: sPhys, name: 'Ray & Wave Optics', targetDate: addDaysISO(today, 3), completed: false, completedDate: null },
+            { id: 'ch_4', subjectId: sChem, name: 'Electrochemistry', targetDate: addDaysISO(today, 2), completed: true, completedDate: addDaysISO(today, -1) },
+            { id: 'ch_5', subjectId: sChem, name: 'Aldehydes, Ketones & Carboxylic Acids', targetDate: addDaysISO(today, 5), completed: false, completedDate: null },
+            { id: 'ch_6', subjectId: sMath, name: 'Integrals & Differential Equations', targetDate: addDaysISO(today, 4), completed: false, completedDate: null },
+            { id: 'ch_7', subjectId: sMath, name: 'Vectors & 3D Geometry', targetDate: addDaysISO(today, 8), completed: false, completedDate: null }
+          ],
+          revisions: [
+            { id: 'rev_1', chapterId: 'ch_1', subjectId: sPhys, subjectName: 'Physics', chapterName: 'Electrostatics & Capacitance', intervalDays: 1, dueDate: addDaysISO(today, -1), completed: true, completedDate: addDaysISO(today, -1) },
+            { id: 'rev_2', chapterId: 'ch_1', subjectId: sPhys, subjectName: 'Physics', chapterName: 'Electrostatics & Capacitance', intervalDays: 3, dueDate: addDaysISO(today, 1), completed: false, completedDate: null },
+            { id: 'rev_3', chapterId: 'ch_4', subjectId: sChem, subjectName: 'Chemistry', chapterName: 'Electrochemistry', intervalDays: 1, dueDate: today, completed: false, completedDate: null }
+          ],
+          focusSessions: [
+            { id: 'foc_1', subjectId: sPhys, chapterName: 'Electrostatics & Capacitance', minutes: 25, date: addDaysISO(today, -1) },
+            { id: 'foc_2', subjectId: sChem, chapterName: 'Electrochemistry', minutes: 25, date: today }
+          ],
+          settings: {
+            dailyCapacity: 3,
+            darkTheme: true
+          }
+        };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(initial));
+        return initial;
+      }
+
+      function getSortedExams() {
+        return [...state.exams].sort((a, b) => {
+          const dtA = new Date(`${a.date}T${a.time || '10:30'}`);
+          const dtB = new Date(`${b.date}T${b.time || '10:30'}`);
+          return dtA - dtB;
+        });
+      }
+
+      function partitionExams() {
+        const now = new Date();
+        const upcoming = [];
+        const completed = [];
+        getSortedExams().forEach(ex => {
+          const examDt = new Date(`${ex.date}T${ex.time || '10:30'}`);
+          if (examDt > now) {
+            upcoming.push(ex);
+          } else {
+            completed.push(ex);
+          }
+        });
+        return { upcoming, completed };
+      }
+
+      function findExamForSubject(subjectName) {
+        const { upcoming } = partitionExams();
+        const lower = subjectName.toLowerCase();
+        return upcoming.find(ex => ex.subject.toLowerCase().includes(lower) || lower.includes(ex.subject.toLowerCase().replace(/\(sample\)/g, '').trim()));
+      }
+
+      function calculateSubjectReadiness(subject) {
+        const chapters = state.chapters.filter(c => c.subjectId === subject.id);
+        const total = chapters.length;
+        const completed = chapters.filter(c => c.completed).length;
+        const pending = total - completed;
+        const overdue = chapters.filter(c => !c.completed && diffDaysFromToday(c.targetDate) < 0).length;
+
+        const matchingExam = findExamForSubject(subject.name);
+        const daysToExam = matchingExam ? Math.max(0, diffDaysFromToday(matchingExam.date)) : null;
+
+        if (total === 0) {
+          return {
+            score: 50,
+            status: 'Needs Attention',
+            badgeClass: 'badge-attention',
+            explanation: 'No chapters added yet. Add syllabus topics to track readiness.',
+            total: 0,
+            completed: 0,
+            overdue: 0,
+            daysToExam
+          };
+        }
+
+        const completionPct = (completed / total) * 100;
+        let score = completionPct * 0.72;
+
+        score -= overdue * 9;
+
+        if (daysToExam !== null && pending > 0) {
+          const requiredPace = pending / Math.max(1, daysToExam);
+          if (requiredPace > 1.5) score -= 18;
+          else if (requiredPace > 0.8) score -= 8;
+          else score += 14;
+        } else if (pending === 0) {
+          score = 100;
+        } else {
+          score += 18;
+        }
+
+        const subjectRevsDone = state.revisions.filter(r => r.subjectId === subject.id && r.completed).length;
+        score += Math.min(10, subjectRevsDone * 3);
+
+        score = Math.max(0, Math.min(100, Math.round(score)));
+
+        let status = 'Critical';
+        let badgeClass = 'badge-critical';
+        if (score >= 80) {
+          status = 'Ready';
+          badgeClass = 'badge-ready';
+        } else if (score >= 60) {
+          status = 'On Track';
+          badgeClass = 'badge-ontrack';
+        } else if (score >= 40) {
+          status = 'Needs Attention';
+          badgeClass = 'badge-attention';
+        }
+
+        const examPart = daysToExam !== null ? `Exam in ${daysToExam}d` : 'No linked exam date';
+        const explanation = `${completed}/${total} chapters done (${Math.round(completionPct)}%), ${overdue} overdue, ${examPart}.`;
+
+        return { score, status, badgeClass, explanation, total, completed, overdue, daysToExam };
+      }
+
+      function analyzeExamGaps() {
+        const { upcoming } = partitionExams();
+        const warnings = [];
+        for (let i = 0; i < upcoming.length - 1; i++) {
+          const curr = upcoming[i];
+          const next = upcoming[i + 1];
+          const d1 = new Date(curr.date + 'T00:00:00');
+          const d2 = new Date(next.date + 'T00:00:00');
+          const gapDays = Math.round((d2 - d1) / (1000 * 60 * 60 * 24));
+          if (gapDays <= 2) {
+            warnings.push({
+              severity: gapDays <= 1 ? 'danger' : 'warning',
+              text: `Tight Exam Gap (${gapDays} day${gapDays === 1 ? '' : 's'}): ${curr.subject} (${formatReadableDate(curr.date)}) → ${next.subject} (${formatReadableDate(next.date)}). Pre-finish ${next.subject} early!`
+            });
+          }
+        }
+        return warnings;
+      }
+
+      function generateSmartDailyPlan() {
+        const capacity = Math.max(1, Math.min(8, Number(state.settings.dailyCapacity) || 3));
+        const pendingChapters = state.chapters.filter(c => !c.completed);
+
+        const scoredTasks = pendingChapters.map(ch => {
+          const subject = state.subjects.find(s => s.id === ch.subjectId);
+          const subName = subject ? subject.name : 'General';
+          const daysToTarget = diffDaysFromToday(ch.targetDate);
+          const linkedExam = findExamForSubject(subName);
+          const daysToExam = linkedExam ? diffDaysFromToday(linkedExam.date) : 45;
+
+          let priorityScore = 0;
+          const reasons = [];
+
+          if (daysToTarget < 0) {
+            priorityScore += 100 + Math.abs(daysToTarget) * 10;
+            reasons.push(`Overdue by ${Math.abs(daysToTarget)} day(s)`);
+          } else if (daysToTarget === 0) {
+            priorityScore += 85;
+            reasons.push('Target deadline is today');
+          } else if (daysToTarget <= 3) {
+            priorityScore += 60 - daysToTarget * 5;
+            reasons.push(`Deadline in ${daysToTarget} day(s)`);
+          }
+
+          if (daysToExam <= 7) {
+            priorityScore += 75;
+            reasons.push(`${subName} exam in ${Math.max(0, daysToExam)}d`);
+          } else if (daysToExam <= 15) {
+            priorityScore += 45;
+            reasons.push(`Approaching ${subName} exam (${daysToExam}d left)`);
+          } else if (daysToExam <= 30) {
+            priorityScore += 20;
+            reasons.push(`Scheduled exam in ${daysToExam}d`);
+          }
+
+          if (reasons.length === 0) {
+            reasons.push('Balanced daily syllabus progression');
+          }
+
+          return {
+            chapter: ch,
+            subjectName: subName,
+            subjectColor: subject ? subject.color : '#38bdf8',
+            priorityScore,
+            isOverdue: daysToTarget < 0,
+            daysToTarget,
+            daysToExam,
+            reason: reasons.join(' • ')
+          };
+        });
+
+        scoredTasks.sort((a, b) => b.priorityScore - a.priorityScore);
+        const todayRecommended = scoredTasks.slice(0, capacity);
+
+        const { upcoming } = partitionExams();
+        const furthestExamDays = upcoming.length > 0
+          ? Math.max(1, diffDaysFromToday(upcoming[upcoming.length - 1].date))
+          : 14;
+        const avgDailyNeeded = pendingChapters.length > 0
+          ? (pendingChapters.length / furthestExamDays).toFixed(1)
+          : '0.0';
+
+        return {
+          todayRecommended,
+          totalPending: pendingChapters.length,
+          capacity,
+          avgDailyNeeded,
+          furthestExamDays,
+          isOverloaded: Number(avgDailyNeeded) > capacity
+        };
+      }
+
+      function generateSmartAlerts() {
+        const alerts = [];
+        const today = getTodayISO();
+        const { upcoming } = partitionExams();
+
+        upcoming.forEach(ex => {
+          const d = diffDaysFromToday(ex.date);
+          if (d >= 0 && d <= 5) {
+            alerts.push({
+              type: d <= 2 ? 'danger' : 'warning',
+              text: `Upcoming Exam: ${ex.subject} is in ${d === 0 ? 'TODAY' : d + ' day(s)'} (${formatReadableDate(ex.date)}).`
+            });
+          }
+        });
+
+        analyzeExamGaps().forEach(w => {
+          alerts.push({ type: w.severity, text: w.text });
+        });
+
+        const overdueChapters = state.chapters.filter(c => !c.completed && diffDaysFromToday(c.targetDate) < 0);
+        if (overdueChapters.length > 0) {
+          alerts.push({
+            type: 'danger',
+            text: `${overdueChapters.length} chapter(s) have missed target deadlines. Prioritised in Today's Study Plan.`
+          });
+        }
+
+        const dueSoonChapters = state.chapters.filter(c => {
+          const d = diffDaysFromToday(c.targetDate);
+          return !c.completed && d >= 0 && d <= 2;
+        });
+        if (dueSoonChapters.length > 0) {
+          alerts.push({
+            type: 'info',
+            text: `${dueSoonChapters.length} chapter deadline(s) due within the next 48 hours.`
+          });
+        }
+
+        state.subjects.forEach(sub => {
+          const r = calculateSubjectReadiness(sub);
+          if (r.total > 0 && r.score < 45) {
+            alerts.push({
+              type: 'danger',
+              text: `Low Readiness (${r.score}/100) in ${sub.name}: ${r.explanation}`
+            });
+          }
+        });
+
+        const missedRevs = state.revisions.filter(r => !r.completed && r.dueDate < today);
+        if (missedRevs.length > 0) {
+          alerts.push({
+            type: 'warning',
+            text: `${missedRevs.length} spaced revision session(s) missed! Complete them in Study Planner.`
+          });
+        }
+
+        const plan = generateSmartDailyPlan();
+        if (plan.isOverloaded) {
+          alerts.push({
+            type: 'warning',
+            text: `Workload Alert: You need ~${plan.avgDailyNeeded} chapters/day to finish before exams, exceeding your daily capacity of ${plan.capacity}.`
+          });
+        }
+
+        return alerts;
+      }
+
+      function showToast(message) {
+        const container = document.getElementById('toast-container');
+        const toast = document.createElement('div');
+        toast.className = 'toast';
+        toast.textContent = message;
+        container.appendChild(toast);
+        setTimeout(() => {
+          toast.style.opacity = '0';
+          setTimeout(() => toast.remove(), 220);
+        }, 3000);
+      }
+
+      function openConfirmModal(title, message, onConfirm) {
+        document.getElementById('modal-title').textContent = title;
+        document.getElementById('modal-message').textContent = message;
+        confirmCallback = onConfirm;
+        document.getElementById('confirm-modal').classList.add('open');
+      }
+
+      function closeConfirmModal() {
+        document.getElementById('confirm-modal').classList.remove('open');
+        confirmCallback = null;
+      }
+
+      function switchView(viewName) {
+        currentView = viewName;
+        document.querySelectorAll('.view-section').forEach(sec => sec.classList.remove('active'));
+        const targetSec = document.getElementById(`view-${viewName}`);
+        if (targetSec) targetSec.classList.add('active');
+
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.view === viewName);
+        });
+
+        const titles = {
+          dashboard: ['Dashboard Overview', 'Your live board exam command center, readiness metrics & daily priorities.'],
+          exams: ['Board Examinations & Important Dates', 'Manage your chronological board schedule, countdowns, and practical milestones.'],
+          planner: ['Smart Study Planner & Revision Cycle', 'Rule-based daily chapter priorities, workload balancing, spaced repetition & Pomodoro.'],
+          subjects: ['Subjects & Syllabus Timeline', 'Organise subjects, track chapter deadlines, and monitor readiness scores.'],
+          calendar: ['Academic & Revision Calendar', 'Interactive monthly schedule of exams, practicals, deadlines, and revisions.'],
+          analytics: ['Preparation Analytics & Simulator', 'Study consistency heatmap, weekly trends, and what-if completion forecasts.'],
+          settings: ['Settings, JSON Backup & Reset', 'Export portable backups, restore progress, or reset workspace data.']
+        };
+
+        if (titles[viewName]) {
+          document.getElementById('view-title').textContent = titles[viewName][0];
+          document.getElementById('view-subtitle').textContent = titles[viewName][1];
+        }
+
+        document.getElementById('sidebar').classList.remove('open');
+        renderAll();
+        triggerScrollReveal();
+      }
+
+      let lastUpcomingCount = null;
+
+      function updateLiveCountdowns() {
+        const { upcoming } = partitionExams();
+        if (lastUpcomingCount !== null && lastUpcomingCount !== upcoming.length) {
+          lastUpcomingCount = upcoming.length;
+          renderDashboard();
+          renderExamsView();
+          return;
+        }
+        lastUpcomingCount = upcoming.length;
+
+        const nextExam = upcoming[0];
+        const titleEl = document.getElementById('hero-exam-title');
+        const metaEl = document.getElementById('hero-exam-meta');
+        const gapEl = document.getElementById('hero-gap-warning');
+        const dEl = document.getElementById('cd-days');
+        const hEl = document.getElementById('cd-hours');
+        const mEl = document.getElementById('cd-mins');
+        const sEl = document.getElementById('cd-secs');
+
+        if (!nextExam) {
+          titleEl.textContent = 'No Upcoming Examinations';
+          metaEl.textContent = 'Add your board exam dates in the Examinations tab to start live countdowns.';
+          gapEl.innerHTML = '';
+          dEl.textContent = '--';
+          hEl.textContent = '--';
+          mEl.textContent = '--';
+          sEl.textContent = '--';
+        } else {
+          const targetDt = new Date(`${nextExam.date}T${nextExam.time || '10:30'}:00`);
+          const now = new Date();
+          const diffMs = Math.max(0, targetDt - now);
+
+          const days = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+          const hours = Math.floor((diffMs / (1000 * 60 * 60)) % 24);
+          const mins = Math.floor((diffMs / (1000 * 60)) % 60);
+          const secs = Math.floor((diffMs / 1000) % 60);
+
+          titleEl.textContent = nextExam.subject;
+          metaEl.textContent = `Scheduled: ${formatReadableDate(nextExam.date)} at ${nextExam.time || '10:30'} IST ${nextExam.notes ? '• ' + nextExam.notes : ''}`;
+
+          dEl.textContent = String(days).padStart(2, '0');
+          hEl.textContent = String(hours).padStart(2, '0');
+          mEl.textContent = String(mins).padStart(2, '0');
+          sEl.textContent = String(secs).padStart(2, '0');
+
+          const gaps = analyzeExamGaps();
+          gapEl.innerHTML = gaps.length > 0
+            ? `<span style="background: rgba(255,255,255,0.15); padding: 5px 12px; border-radius: 8px; display: inline-block;">⚠️ ${escapeHTML(gaps[0].text)}</span>`
+            : '';
+        }
+
+        document.querySelectorAll('[data-exam-cd]').forEach(el => {
+          const iso = el.getAttribute('data-exam-cd');
+          const targetDt = new Date(iso);
+          const diffMs = targetDt - new Date();
+          if (diffMs <= 0) {
+            el.textContent = 'Completed';
+          } else {
+            const d = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+            const h = Math.floor((diffMs / (1000 * 60 * 60)) % 24);
+            const m = Math.floor((diffMs / (1000 * 60)) % 60);
+            el.textContent = `${d}d ${h}h ${m}m left`;
+          }
+        });
+      }
+
+      function toggleChapterCompletion(chapterId) {
+        const ch = state.chapters.find(c => c.id === chapterId);
+        if (!ch) return;
+
+        ch.completed = !ch.completed;
+        const today = getTodayISO();
+
+        if (ch.completed) {
+          ch.completedDate = today;
+          const sub = state.subjects.find(s => s.id === ch.subjectId);
+          [1, 3, 7].forEach(interval => {
+            const exists = state.revisions.some(r => r.chapterId === ch.id && r.intervalDays === interval);
+            if (!exists) {
+              state.revisions.push({
+                id: generateId('rev'),
+                chapterId: ch.id,
+                subjectId: ch.subjectId,
+                chapterName: ch.name,
+                subjectName: sub ? sub.name : 'Subject',
+                intervalDays: interval,
+                dueDate: addDaysISO(today, interval),
+                completed: false,
+                completedDate: null
+              });
+            }
+          });
+          showToast(`Completed "${ch.name}" • 1, 3 & 7-day revisions scheduled!`);
+        } else {
+          ch.completedDate = null;
+          state.revisions = state.revisions.filter(r => !(r.chapterId === ch.id && !r.completed));
+          showToast(`Marked "${ch.name}" as pending.`);
+        }
+
+        saveState();
+        renderAll();
+      }
+
+      function toggleRevisionCompletion(revId) {
+        const rev = state.revisions.find(r => r.id === revId);
+        if (!rev) return;
+        rev.completed = !rev.completed;
+        rev.completedDate = rev.completed ? getTodayISO() : null;
+        saveState();
+        renderAll();
+        showToast(rev.completed ? 'Revision session marked completed!' : 'Revision marked pending.');
+      }
+
+      function renderDashboard() {
+        const totalChapters = state.chapters.length;
+        const completedChapters = state.chapters.filter(c => c.completed).length;
+        const pct = totalChapters > 0 ? Math.round((completedChapters / totalChapters) * 100) : 0;
+        const ringCircumference = 150.8;
+
+        document.getElementById('kpi-syllabus-pct').textContent = `${pct}%`;
+        document.getElementById('kpi-syllabus-ring-txt').textContent = `${pct}%`;
+        document.getElementById('kpi-syllabus-ring').style.strokeDashoffset = ringCircumference - (ringCircumference * pct) / 100;
+        document.getElementById('kpi-syllabus-bar').style.width = `${pct}%`;
+        document.getElementById('kpi-syllabus-sub').textContent = `${completedChapters} of ${totalChapters} chapters completed`;
+
+        if (state.subjects.length === 0) {
+          document.getElementById('kpi-readiness-avg').textContent = '0 / 100';
+          document.getElementById('kpi-readiness-ring-txt').textContent = '0';
+          document.getElementById('kpi-readiness-ring').style.strokeDashoffset = ringCircumference;
+          document.getElementById('kpi-readiness-status').textContent = 'Add subjects to evaluate';
+        } else {
+          const scores = state.subjects.map(s => calculateSubjectReadiness(s).score);
+          const avg = Math.round(scores.reduce((a, b) => a + b, 0) / scores.length);
+          const ringEl = document.getElementById('kpi-readiness-ring');
+          document.getElementById('kpi-readiness-avg').textContent = `${avg} / 100`;
+          document.getElementById('kpi-readiness-ring-txt').textContent = `${avg}`;
+          ringEl.style.strokeDashoffset = ringCircumference - (ringCircumference * avg) / 100;
+          ringEl.style.stroke = avg >= 80 ? 'var(--success)' : avg >= 60 ? 'var(--brand-primary)' : avg >= 40 ? 'var(--warning)' : 'var(--danger)';
+          document.getElementById('kpi-readiness-status').textContent =
+            avg >= 80 ? 'Ready for Boards' : avg >= 60 ? 'On Track' : avg >= 40 ? 'Needs Attention' : 'Critical Focus Needed';
+        }
+
+        const pending = state.chapters.filter(c => !c.completed);
+        const overdue = pending.filter(c => diffDaysFromToday(c.targetDate) < 0);
+        document.getElementById('kpi-pending-count').textContent = pending.length;
+        document.getElementById('kpi-overdue-sub').textContent = `${overdue.length} overdue deadline(s)`;
+
+        const today = getTodayISO();
+        const dueRevs = state.revisions.filter(r => !r.completed && r.dueDate <= today);
+        document.getElementById('kpi-focus-count').textContent = `${state.focusSessions.length} Sessions`;
+        document.getElementById('kpi-revision-sub').textContent = `${dueRevs.length} revision(s) due today`;
+
+        const alerts = generateSmartAlerts();
+        document.getElementById('alerts-badge').textContent = `${alerts.length} Active`;
+        document.getElementById('nav-alert-count').textContent = alerts.length;
+        const alertsContainer = document.getElementById('dashboard-alerts-list');
+        if (alerts.length === 0) {
+          alertsContainer.innerHTML = `<div class="empty-state"><h4>All Clear!</h4><p>No overdue deadlines, exam gaps, or missed revisions detected.</p></div>`;
+        } else {
+          alertsContainer.innerHTML = alerts.slice(0, 5).map(a => `
+            <div class="alert-item ${a.type}">
+              <span>${a.type === 'danger' ? '🚨' : a.type === 'warning' ? '⚠️' : 'ℹ️'}</span>
+              <div>${escapeHTML(a.text)}</div>
+            </div>
+          `).join('');
+        }
+
+        const plan = generateSmartDailyPlan();
+        const todayContainer = document.getElementById('dashboard-today-tasks');
+        if (plan.todayRecommended.length === 0) {
+          todayContainer.innerHTML = `<div class="empty-state"><h4>All Syllabus Chapters Completed!</h4><p>Focus on spaced revisions and mock paper practice.</p></div>`;
+        } else {
+          todayContainer.innerHTML = plan.todayRecommended.map(item => `
+            <div class="list-row">
+              <div style="display: flex; align-items: center; gap: 12px; flex: 1;">
+                <button class="check-btn" data-toggle-ch="${item.chapter.id}" title="Mark chapter complete">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                </button>
+                <div>
+                  <div style="font-weight: 700; font-size: 0.92rem;">${escapeHTML(item.chapter.name)}</div>
+                  <div style="font-size: 0.78rem; color: var(--text-muted);">
+                    <span style="color: ${item.subjectColor}; font-weight: 700;">${escapeHTML(item.subjectName)}</span> • ${escapeHTML(item.reason)}
+                  </div>
+                </div>
+              </div>
+              <span class="badge ${item.isOverdue ? 'badge-critical' : 'badge-ontrack'}">
+                ${item.isOverdue ? 'Overdue' : 'Target: ' + item.chapter.targetDate}
+              </span>
+            </div>
+          `).join('');
+        }
+
+        const subContainer = document.getElementById('dashboard-subject-readiness');
+        if (state.subjects.length === 0) {
+          subContainer.innerHTML = `<div class="empty-state"><h4>No Subjects Configured</h4><p>Add your Grade 11–12 subjects to track readiness.</p></div>`;
+        } else {
+          subContainer.innerHTML = state.subjects.map(sub => {
+            const r = calculateSubjectReadiness(sub);
+            const pctSub = r.total > 0 ? Math.round((r.completed / r.total) * 100) : 0;
+            return `
+              <div class="list-row" style="flex-direction: column; align-items: stretch; gap: 8px;">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                  <strong style="display: flex; align-items: center; gap: 8px;">
+                    <span style="width: 10px; height: 10px; border-radius: 50%; background: ${sub.color};"></span>
+                    ${escapeHTML(sub.name)}
+                  </strong>
+                  <div style="display: flex; align-items: center; gap: 8px;">
+                    <span class="mono" style="font-size: 0.82rem; font-weight: 700;">${r.score}/100</span>
+                    <span class="badge ${r.badgeClass}">${r.status}</span>
+                  </div>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill" style="width: ${pctSub}%; background: ${sub.color};"></div>
+                </div>
+                <div style="font-size: 0.76rem; color: var(--text-muted);">${escapeHTML(r.explanation)}</div>
+              </div>
+            `;
+          }).join('');
+        }
+
+        const impContainer = document.getElementById('dashboard-important-dates');
+        const sortedImp = [...state.importantDates]
+          .filter(d => diffDaysFromToday(d.date) >= -1)
+          .sort((a, b) => a.date.localeCompare(b.date));
+
+        if (sortedImp.length === 0) {
+          impContainer.innerHTML = `<div class="empty-state"><h4>No Upcoming Academic Events</h4><p>Add practical exams, admit card dates, or pre-boards.</p></div>`;
+        } else {
+          impContainer.innerHTML = sortedImp.slice(0, 4).map(ev => {
+            const dLeft = diffDaysFromToday(ev.date);
+            return `
+              <div class="list-row">
+                <div>
+                  <div style="font-weight: 700; font-size: 0.9rem;">${escapeHTML(ev.title)}</div>
+                  <div style="font-size: 0.78rem; color: var(--text-muted);">${formatReadableDate(ev.date)} ${ev.notes ? '• ' + escapeHTML(ev.notes) : ''}</div>
+                </div>
+                <div style="display: flex; align-items: center; gap: 8px;">
+                  <span class="badge badge-attention">${escapeHTML(ev.category)}</span>
+                  <span class="badge badge-neutral">${dLeft === 0 ? 'Today' : dLeft < 0 ? 'Passed' : dLeft + 'd'}</span>
+                </div>
+              </div>
+            `;
+          }).join('');
+        }
+      }
+
+      function renderExamsView() {
+        const { upcoming, completed } = partitionExams();
+        document.getElementById('upcoming-exams-count').textContent = upcoming.length;
+        document.getElementById('completed-exams-count').textContent = completed.length;
+
+        const gaps = analyzeExamGaps();
+        document.getElementById('exam-gap-banner').innerHTML = gaps.map(g => `
+          <div class="alert-item ${g.severity}" style="margin-bottom: 8px;">
+            <span>⚠️</span>
+            <div>${escapeHTML(g.text)}</div>
+          </div>
+        `).join('');
+
+        const upList = document.getElementById('upcoming-exams-list');
+        if (upcoming.length === 0) {
+          upList.innerHTML = `<div class="empty-state"><h4>No Upcoming Exams</h4><p>Use the form above or load the CBSE Class 12 sample preset.</p></div>`;
+        } else {
+          upList.innerHTML = upcoming.map(ex => `
+            <div class="list-row">
+              <div>
+                <div style="font-weight: 700; font-size: 0.96rem;">${escapeHTML(ex.subject)}</div>
+                <div style="font-size: 0.8rem; color: var(--text-muted);">
+                  ${formatReadableDate(ex.date)} • ${escapeHTML(ex.time || '10:30')} IST ${ex.notes ? '• ' + escapeHTML(ex.notes) : ''}
+                </div>
+              </div>
+              <div style="display: flex; align-items: center; gap: 8px;">
+                <span class="badge badge-ontrack mono" data-exam-cd="${ex.date}T${ex.time || '10:30'}:00">Calculating...</span>
+                <button class="btn btn-secondary btn-sm" data-edit-exam="${ex.id}">Edit</button>
+                <button class="btn btn-danger btn-sm" data-del-exam="${ex.id}">Delete</button>
+              </div>
+            </div>
+          `).join('');
+        }
+
+        const compList = document.getElementById('completed-exams-list');
+        if (completed.length === 0) {
+          compList.innerHTML = `<div class="empty-state"><h4>No Completed Exams Yet</h4><p>Past examinations automatically move here once their date/time passes.</p></div>`;
+        } else {
+          compList.innerHTML = completed.map(ex => `
+            <div class="list-row completed-row">
+              <div>
+                <div style="font-weight: 700;">${escapeHTML(ex.subject)}</div>
+                <div style="font-size: 0.78rem; color: var(--text-muted);">${formatReadableDate(ex.date)} • ${escapeHTML(ex.time || '10:30')} IST</div>
+              </div>
+              <div style="display: flex; align-items: center; gap: 8px;">
+                <span class="badge badge-ready">Completed</span>
+                <button class="btn btn-danger btn-sm" data-del-exam="${ex.id}">Delete</button>
+              </div>
+            </div>
+          `).join('');
+        }
+
+        const sortedImp = [...state.importantDates].sort((a, b) => a.date.localeCompare(b.date));
+        const impList = document.getElementById('important-dates-list');
+        if (sortedImp.length === 0) {
+          impList.innerHTML = `<div class="empty-state"><h4>No Academic Dates Added</h4><p>Track practical exams, admit card release dates, pre-boards, and result dates.</p></div>`;
+        } else {
+          impList.innerHTML = sortedImp.map(ev => {
+            const dLeft = diffDaysFromToday(ev.date);
+            return `
+              <div class="list-row">
+                <div>
+                  <div style="font-weight: 700;">${escapeHTML(ev.title)}</div>
+                  <div style="font-size: 0.8rem; color: var(--text-muted);">
+                    ${formatReadableDate(ev.date)} ${ev.notes ? '• ' + escapeHTML(ev.notes) : ''}
+                  </div>
+                </div>
+                <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                  <span class="badge badge-purple">${escapeHTML(ev.category)}</span>
+                  <span class="badge ${dLeft < 0 ? 'badge-neutral' : 'badge-attention'}">
+                    ${dLeft < 0 ? 'Passed' : dLeft === 0 ? 'Today' : `In ${dLeft}d`}
+                  </span>
+                  <button class="btn btn-secondary btn-sm" data-edit-imp="${ev.id}">Edit</button>
+                  <button class="btn btn-danger btn-sm" data-del-imp="${ev.id}">Delete</button>
+                </div>
+              </div>
+            `;
+          }).join('');
+        }
+      }
+
+      function renderPlannerView() {
+        const plan = generateSmartDailyPlan();
+        document.getElementById('daily-capacity-input').value = plan.capacity;
+
+        document.getElementById('workload-summary-box').innerHTML = `
+          <strong>Workload Analysis:</strong> ${plan.totalPending} pending chapter(s) across ~${plan.furthestExamDays} available day(s)
+          = <strong>${plan.avgDailyNeeded} chapters/day</strong> required pace.
+          ${plan.isOverloaded
+            ? '<span style="color: var(--danger); font-weight: 700;">⚠️ Exceeds your current capacity (' + plan.capacity + '/day). Consider increasing capacity or starting early.</span>'
+            : '<span style="color: var(--success); font-weight: 700;">✅ Balanced within your ' + plan.capacity + ' chapter/day capacity.</span>'}
+        `;
+
+        document.getElementById('planner-task-count').textContent = `${plan.todayRecommended.length} Recommended`;
+        const tasksContainer = document.getElementById('planner-tasks-list');
+
+        if (plan.todayRecommended.length === 0) {
+          tasksContainer.innerHTML = `<div class="empty-state"><h4>Nothing Pending for Today!</h4><p>All syllabus chapters are completed. Review your spaced revisions below.</p></div>`;
+        } else {
+          tasksContainer.innerHTML = plan.todayRecommended.map((item, idx) => `
+            <div class="list-row">
+              <div style="display: flex; align-items: flex-start; gap: 12px; flex: 1;">
+                <button class="check-btn" data-toggle-ch="${item.chapter.id}" title="Complete chapter">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                </button>
+                <div>
+                  <div style="font-weight: 700; font-size: 0.95rem;">
+                    #${idx + 1} • ${escapeHTML(item.chapter.name)}
+                  </div>
+                  <div style="font-size: 0.8rem; color: var(--text-secondary); margin-top: 2px;">
+                    <strong style="color: ${item.subjectColor};">${escapeHTML(item.subjectName)}</strong> • Target: ${formatReadableDate(item.chapter.targetDate)}
+                  </div>
+                  <div style="font-size: 0.78rem; color: var(--brand-primary); margin-top: 4px; font-weight: 600;">
+                    💡 Why recommended: ${escapeHTML(item.reason)}
+                  </div>
+                </div>
+              </div>
+              <span class="badge ${item.isOverdue ? 'badge-critical' : 'badge-ontrack'}">
+                ${item.isOverdue ? 'Overdue' : 'Priority ' + item.priorityScore}
+              </span>
+            </div>
+          `).join('');
+        }
+
+        const today = getTodayISO();
+        const sortedRevs = [...state.revisions].sort((a, b) => {
+          if (a.completed !== b.completed) return a.completed ? 1 : -1;
+          return a.dueDate.localeCompare(b.dueDate);
+        });
+
+        const dueOrMissedCount = sortedRevs.filter(r => !r.completed && r.dueDate <= today).length;
+        document.getElementById('revision-due-count').textContent = `${dueOrMissedCount} Due / Missed`;
+
+        const revContainer = document.getElementById('revisions-list');
+        if (sortedRevs.length === 0) {
+          revContainer.innerHTML = `<div class="empty-state"><h4>No Revisions Scheduled Yet</h4><p>Mark any chapter as completed to automatically trigger Day 1, Day 3, and Day 7 revision reminders.</p></div>`;
+        } else {
+          revContainer.innerHTML = sortedRevs.map(rev => {
+            const sub = state.subjects.find(s => s.id === rev.subjectId);
+            const isMissed = !rev.completed && rev.dueDate < today;
+            const isDueToday = !rev.completed && rev.dueDate === today;
+            return `
+              <div class="list-row ${rev.completed ? 'completed-row' : ''}">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                  <button class="check-btn ${rev.completed ? 'checked' : ''}" data-toggle-rev="${rev.id}">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  </button>
+                  <div>
+                    <div style="font-weight: 700; font-size: 0.9rem;">
+                      ${escapeHTML(rev.chapterName)} <span class="badge badge-purple">Day +${rev.intervalDays} Revision</span>
+                    </div>
+                    <div style="font-size: 0.78rem; color: var(--text-muted);">
+                      ${escapeHTML(sub ? sub.name : rev.subjectName || 'Subject')} • Due: ${formatReadableDate(rev.dueDate)}
+                    </div>
+                  </div>
+                </div>
+                <span class="badge ${rev.completed ? 'badge-ready' : isMissed ? 'badge-critical' : isDueToday ? 'badge-attention' : 'badge-neutral'}">
+                  ${rev.completed ? 'Revised' : isMissed ? 'Missed Revision' : isDueToday ? 'Due Today' : 'Upcoming'}
+                </span>
+              </div>
+            `;
+          }).join('');
+        }
+
+        populatePomodoroSelectors();
+      }
+
+      function renderSubjectsView() {
+        const total = state.chapters.length;
+        const done = state.chapters.filter(c => c.completed).length;
+        const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+
+        document.getElementById('overall-syllabus-label').textContent = `${pct}% (${done} / ${total} Chapters)`;
+        document.getElementById('overall-syllabus-bar').style.width = `${pct}%`;
+
+        const chSubSelect = document.getElementById('chapter-subject');
+        const prevVal = chSubSelect.value;
+        chSubSelect.innerHTML = state.subjects.length === 0
+          ? '<option value="">-- Add a Subject First --</option>'
+          : state.subjects.map(s => `<option value="${s.id}">${escapeHTML(s.name)}</option>`).join('');
+        if (prevVal && state.subjects.some(s => s.id === prevVal)) chSubSelect.value = prevVal;
+
+        const filterMode = document.getElementById('chapter-filter-status').value;
+        const container = document.getElementById('subjects-container');
+
+        if (state.subjects.length === 0) {
+          container.innerHTML = `<div class="empty-state"><h4>No Subjects Added</h4><p>Create your Grade 11–12 subjects above to begin organising chapters and target deadlines.</p></div>`;
+          return;
+        }
+
+        container.innerHTML = state.subjects.map(sub => {
+          const readiness = calculateSubjectReadiness(sub);
+          const subPct = readiness.total > 0 ? Math.round((readiness.completed / readiness.total) * 100) : 0;
+          let chapters = state.chapters.filter(c => c.subjectId === sub.id);
+
+          if (filterMode === 'pending') chapters = chapters.filter(c => !c.completed);
+          else if (filterMode === 'overdue') chapters = chapters.filter(c => !c.completed && diffDaysFromToday(c.targetDate) < 0);
+          else if (filterMode === 'completed') chapters = chapters.filter(c => c.completed);
+
+          chapters.sort((a, b) => a.targetDate.localeCompare(b.targetDate));
+
+          return `
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title" style="font-size: 1.12rem;">
+                    <span style="width: 12px; height: 12px; border-radius: 50%; background: ${sub.color};"></span>
+                    ${escapeHTML(sub.name)}
+                    <span class="badge ${readiness.badgeClass}">Readiness: ${readiness.score}/100 (${readiness.status})</span>
+                  </h3>
+                  <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 4px;">${escapeHTML(readiness.explanation)}</p>
+                </div>
+                <div style="display: flex; gap: 8px;">
+                  <button class="btn btn-secondary btn-sm" data-edit-sub="${sub.id}">Edit Subject</button>
+                  <button class="btn btn-danger btn-sm" data-del-sub="${sub.id}">Delete</button>
+                </div>
+              </div>
+
+              <div style="margin-bottom: 14px;">
+                <div style="display: flex; justify-content: space-between; font-size: 0.78rem; margin-bottom: 4px;">
+                  <span>Syllabus Completion</span>
+                  <strong>${subPct}% (${readiness.completed}/${readiness.total})</strong>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill" style="width: ${subPct}%; background: ${sub.color};"></div>
+                </div>
+              </div>
+
+              <div class="item-list">
+                ${chapters.length === 0
+                  ? `<div style="font-size: 0.84rem; color: var(--text-muted); padding: 10px;">No chapters match the current filter for ${escapeHTML(sub.name)}.</div>`
+                  : chapters.map(ch => {
+                      const dLeft = diffDaysFromToday(ch.targetDate);
+                      const isOverdue = !ch.completed && dLeft < 0;
+                      return `
+                        <div class="list-row ${ch.completed ? 'completed-row' : ''}">
+                          <div style="display: flex; align-items: center; gap: 12px;">
+                            <button class="check-btn ${ch.completed ? 'checked' : ''}" data-toggle-ch="${ch.id}">
+                              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                            </button>
+                            <div>
+                              <div style="font-weight: 700; font-size: 0.92rem; ${ch.completed ? 'text-decoration: line-through;' : ''}">
+                                ${escapeHTML(ch.name)}
+                              </div>
+                              <div style="font-size: 0.78rem; color: var(--text-muted);">
+                                Target Date: ${formatReadableDate(ch.targetDate)}
+                                ${ch.completed && ch.completedDate ? ` • Completed on ${formatReadableDate(ch.completedDate)}` : ''}
+                              </div>
+                            </div>
+                          </div>
+                          <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                            <span class="badge ${ch.completed ? 'badge-ready' : isOverdue ? 'badge-critical' : dLeft <= 2 ? 'badge-attention' : 'badge-neutral'}">
+                              ${ch.completed ? 'Completed' : isOverdue ? `Overdue (${Math.abs(dLeft)}d)` : dLeft === 0 ? 'Due Today' : `${dLeft}d left`}
+                            </span>
+                            <button class="btn btn-secondary btn-sm" data-edit-ch="${ch.id}">Edit</button>
+                            <button class="btn btn-danger btn-sm" data-del-ch="${ch.id}">Delete</button>
+                          </div>
+                        </div>
+                      `;
+                    }).join('')}
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function getEventsForDate(isoDate) {
+        const events = [];
+        state.exams.forEach(ex => {
+          if (ex.date === isoDate) {
+            events.push({ type: 'Board Exam', badge: 'badge-critical', title: `${ex.subject} (${ex.time || '10:30'})`, detail: ex.notes || 'Board Examination' });
+          }
+        });
+        state.importantDates.forEach(imp => {
+          if (imp.date === isoDate) {
+            events.push({ type: imp.category, badge: 'badge-attention', title: imp.title, detail: imp.notes || imp.category });
+          }
+        });
+        state.chapters.forEach(ch => {
+          if (ch.targetDate === isoDate) {
+            const sub = state.subjects.find(s => s.id === ch.subjectId);
+            events.push({
+              type: 'Chapter Target',
+              badge: ch.completed ? 'badge-ready' : 'badge-ontrack',
+              title: `${ch.name} (${sub ? sub.name : 'Subject'})`,
+              detail: ch.completed ? 'Completed' : 'Target completion deadline'
+            });
+          }
+        });
+        state.revisions.forEach(rev => {
+          if (rev.dueDate === isoDate) {
+            events.push({
+              type: `Day +${rev.intervalDays} Revision`,
+              badge: rev.completed ? 'badge-ready' : 'badge-purple',
+              title: rev.chapterName,
+              detail: rev.completed ? 'Revision completed' : 'Spaced repetition session'
+            });
+          }
+        });
+        return events;
+      }
+
+      function renderCalendarView() {
+        const year = calendarCursor.getFullYear();
+        const month = calendarCursor.getMonth();
+        const firstDay = new Date(year, month, 1).getDay();
+        const daysInMonth = new Date(year, month + 1, 0).getDate();
+        const todayISO = getTodayISO();
+
+        document.getElementById('calendar-month-label').textContent = calendarCursor.toLocaleDateString('en-IN', {
+          month: 'long',
+          year: 'numeric'
+        });
+
+        const grid = document.getElementById('calendar-grid');
+        let cellsHTML = '';
+
+        for (let i = 0; i < firstDay; i++) {
+          cellsHTML += `<div class="cal-cell empty"></div>`;
+        }
+
+        for (let day = 1; day <= daysInMonth; day++) {
+          const iso = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+          const evs = getEventsForDate(iso);
+          const isToday = iso === todayISO;
+          const isSelected = iso === selectedCalDateStr;
+
+          cellsHTML += `
+            <div class="cal-cell ${isToday ? 'today' : ''}" data-cal-date="${iso}" style="${isSelected ? 'box-shadow: 0 0 0 2px var(--brand-primary);' : ''}">
+              <div class="cal-day-num">${day}</div>
+              ${evs.slice(0, 2).map(e => `
+                <div class="cal-dot-tag ${e.badge}">${escapeHTML(e.title)}</div>
+              `).join('')}
+              ${evs.length > 2 ? `<div style="font-size: 0.65rem; color: var(--text-muted);">+${evs.length - 2} more</div>` : ''}
+            </div>
+          `;
+        }
+
+        grid.innerHTML = cellsHTML;
+        renderCalendarDayDetails(selectedCalDateStr);
+      }
+
+      function renderCalendarDayDetails(isoDate) {
+        selectedCalDateStr = isoDate;
+        document.getElementById('cal-selected-date-title').textContent = `📌 ${formatReadableDate(isoDate)}`;
+        const events = getEventsForDate(isoDate);
+        const container = document.getElementById('cal-day-details');
+
+        if (events.length === 0) {
+          container.innerHTML = `<div class="empty-state"><h4>No Scheduled Events</h4><p>Nothing due on ${formatReadableDate(isoDate)}.</p></div>`;
+        } else {
+          container.innerHTML = events.map(ev => `
+            <div class="list-row">
+              <div>
+                <span class="badge ${ev.badge}" style="margin-bottom: 4px;">${escapeHTML(ev.type)}</span>
+                <div style="font-weight: 700; font-size: 0.92rem;">${escapeHTML(ev.title)}</div>
+                <div style="font-size: 0.78rem; color: var(--text-muted);">${escapeHTML(ev.detail)}</div>
+              </div>
+            </div>
+          `).join('');
+        }
+      }
+
+      function renderAnalyticsView() {
+        const today = getTodayISO();
+        const weekStart = addDaysISO(today, -6);
+
+        const weekChapters = state.chapters.filter(c => c.completed && c.completedDate >= weekStart).length;
+        const weekFocus = state.focusSessions.filter(f => f.date >= weekStart);
+        const weekMinutes = weekFocus.reduce((sum, f) => sum + (Number(f.minutes) || 25), 0);
+
+        const totalRevs = state.revisions.length;
+        const doneRevs = state.revisions.filter(r => r.completed).length;
+        const revRate = totalRevs > 0 ? Math.round((doneRevs / totalRevs) * 100) : 0;
+        const pendingTotal = state.chapters.filter(c => !c.completed).length;
+
+        document.getElementById('ana-week-chapters').textContent = weekChapters;
+        document.getElementById('ana-week-minutes').textContent = `${weekMinutes}m`;
+        document.getElementById('ana-week-sessions').textContent = `${weekFocus.length} Pomodoro session(s)`;
+        document.getElementById('ana-revisions-done').textContent = `${doneRevs} / ${totalRevs}`;
+        document.getElementById('ana-revisions-rate').textContent = `${revRate}% revision completion rate`;
+        document.getElementById('ana-pending-total').textContent = pendingTotal;
+
+        const heatmapEl = document.getElementById('activity-heatmap');
+        let heatHTML = '';
+        for (let offset = -27; offset <= 0; offset++) {
+          const dIso = addDaysISO(today, offset);
+          const chCount = state.chapters.filter(c => c.completed && c.completedDate === dIso).length;
+          const revCount = state.revisions.filter(r => r.completed && r.completedDate === dIso).length;
+          const focCount = state.focusSessions.filter(f => f.date === dIso).length;
+          const score = chCount * 2 + revCount + focCount;
+
+          let lvl = '';
+          if (score >= 5) lvl = 'heat-l4';
+          else if (score >= 3) lvl = 'heat-l3';
+          else if (score === 2) lvl = 'heat-l2';
+          else if (score === 1) lvl = 'heat-l1';
+
+          heatHTML += `<div class="heat-cell ${lvl}" title="${formatReadableDate(dIso)}: ${chCount} chapters, ${revCount} revisions, ${focCount} focus sessions"></div>`;
+        }
+        heatmapEl.innerHTML = heatHTML;
+
+        const barChartEl = document.getElementById('weekly-bar-chart');
+        const dailyData = [];
+        for (let offset = -6; offset <= 0; offset++) {
+          const dIso = addDaysISO(today, offset);
+          const units =
+            state.chapters.filter(c => c.completed && c.completedDate === dIso).length * 2 +
+            state.revisions.filter(r => r.completed && r.completedDate === dIso).length +
+            state.focusSessions.filter(f => f.date === dIso).length;
+          const label = new Date(dIso + 'T00:00:00').toLocaleDateString('en-IN', { weekday: 'short' });
+          dailyData.push({ label, units });
+        }
+        const maxUnits = Math.max(4, ...dailyData.map(d => d.units));
+        barChartEl.innerHTML = dailyData.map(d => {
+          const hPct = Math.round((d.units / maxUnits) * 100);
+          return `
+            <div class="bar-col">
+              <span style="font-size: 0.72rem; font-weight: 700;">${d.units}</span>
+              <div class="bar-fill" style="height: ${Math.max(6, hPct)}%;"></div>
+              <span class="bar-label">${d.label}</span>
+            </div>
+          `;
+        }).join('');
+
+        runWhatIfSimulator();
+
+        const histEl = document.getElementById('focus-history-list');
+        if (state.focusSessions.length === 0) {
+          histEl.innerHTML = `<div class="empty-state"><h4>No Focus Sessions Logged</h4><p>Use the Pomodoro Timer in Study Planner to record focused study blocks.</p></div>`;
+        } else {
+          histEl.innerHTML = [...state.focusSessions].reverse().slice(0, 8).map(ses => {
+            const sub = state.subjects.find(s => s.id === ses.subjectId);
+            return `
+              <div class="list-row">
+                <div>
+                  <div style="font-weight: 700; font-size: 0.9rem;">${escapeHTML(ses.chapterName || 'General Study')}</div>
+                  <div style="font-size: 0.78rem; color: var(--text-muted);">${escapeHTML(sub ? sub.name : 'Subject')} • ${formatReadableDate(ses.date)}</div>
+                </div>
+                <span class="badge badge-purple">🍅 ${ses.minutes} mins</span>
+              </div>
+            `;
+          }).join('');
+        }
+      }
+
+      function runWhatIfSimulator() {
+        const rawInput = document.getElementById('sim-pace-input').value.trim();
+        const pace = Number(rawInput);
+        const pending = state.chapters.filter(c => !c.completed).length;
+        const out = document.getElementById('simulator-output');
+
+        if (pending === 0) {
+          out.innerHTML = `<strong>Estimated Status:</strong> All chapters are already completed! Use your remaining days for spaced revisions and full-length mock papers.`;
+          return;
+        }
+
+        if (rawInput === '' || isNaN(pace) || pace <= 0) {
+          out.innerHTML = `
+            <div style="font-size: 0.92rem; margin-bottom: 6px; color: var(--danger); font-weight: 700;">
+              ⚠️ At 0 chapter(s)/day, your ${pending} pending chapter(s) cannot be completed — estimated completion date: Never (∞ days).
+            </div>
+            <div style="font-size: 0.84rem; color: var(--text-secondary);">
+              Enter a positive study pace (e.g., <strong>1</strong> or <strong>2</strong> chapters/day) to calculate your estimated syllabus finish date.
+            </div>
+          `;
+          return;
+        }
+
+        const daysNeeded = Math.ceil(pending / pace);
+        const estFinishISO = addDaysISO(getTodayISO(), daysNeeded);
+        const { upcoming } = partitionExams();
+        const firstExam = upcoming[0];
+
+        let comparisonHTML = '';
+        if (firstExam) {
+          const examDiff = diffDaysFromToday(firstExam.date);
+          const margin = examDiff - daysNeeded;
+          if (margin >= 0) {
+            comparisonHTML = `<span style="color: var(--success); font-weight: 700;">✅ Estimated to finish ${margin} day(s) BEFORE your first exam (${firstExam.subject} on ${formatReadableDate(firstExam.date)}).</span>`;
+          } else {
+            comparisonHTML = `<span style="color: var(--danger); font-weight: 700;">⚠️ Estimated to finish ${Math.abs(margin)} day(s) AFTER your first exam (${firstExam.subject}). Increase daily pace to at least ${(pending / Math.max(1, examDiff)).toFixed(1)} chapters/day.</span>`;
+          }
+        } else {
+          comparisonHTML = `<span>Add upcoming examination dates to compare against your estimated completion date.</span>`;
+        }
+
+        out.innerHTML = `
+          <div style="font-size: 0.92rem; margin-bottom: 6px;">
+            At <strong>${pace} chapter(s)/day</strong>, your <strong>${pending} pending chapter(s)</strong> will take approximately <strong>${daysNeeded} day(s)</strong> — estimated completion around <strong>${formatReadableDate(estFinishISO)}</strong>.
+          </div>
+          <div style="font-size: 0.85rem;">${comparisonHTML}</div>
+          <div style="font-size: 0.74rem; color: var(--text-muted); margin-top: 6px;">*Note: This projection is an estimate based on uniform daily pace and is not a guarantee.</div>
+        `;
+      }
+
+      function populatePomodoroSelectors() {
+        const subSel = document.getElementById('pomo-subject-select');
+        const chSel = document.getElementById('pomo-chapter-select');
+        const today = getTodayISO();
+        const todaySessions = state.focusSessions.filter(s => s.date === today).length;
+        document.getElementById('pomo-session-badge').textContent = `${todaySessions} Session(s) Today`;
+
+        const prevSub = subSel.value;
+        subSel.innerHTML = state.subjects.length === 0
+          ? '<option value="">General Study</option>'
+          : state.subjects.map(s => `<option value="${s.id}">${escapeHTML(s.name)}</option>`).join('');
+        if (prevSub && state.subjects.some(s => s.id === prevSub)) subSel.value = prevSub;
+
+        const activeSubId = subSel.value;
+        const subChapters = state.chapters.filter(c => c.subjectId === activeSubId);
+        chSel.innerHTML = subChapters.length === 0
+          ? '<option value="General Revision">General Revision</option>'
+          : subChapters.map(c => `<option value="${escapeHTML(c.name)}">${escapeHTML(c.name)}</option>`).join('');
+      }
+
+      function updatePomodoroDisplay() {
+        const mins = Math.floor(pomoSecondsLeft / 60);
+        const secs = pomoSecondsLeft % 60;
+        document.getElementById('pomo-timer-text').textContent =
+          `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+      }
+
+      function logPomodoroSession() {
+        const subId = document.getElementById('pomo-subject-select').value;
+        const chName = document.getElementById('pomo-chapter-select').value || 'Focused Study';
+        state.focusSessions.push({
+          id: generateId('foc'),
+          subjectId: subId,
+          chapterName: chName,
+          minutes: 25,
+          date: getTodayISO()
+        });
+        saveState();
+        renderAll();
+        showToast('🍅 25-minute Pomodoro session logged!');
+      }
+
+      function renderAll() {
+        const isDark = Boolean(state.settings.darkTheme);
+        document.body.classList.toggle('light-theme', !isDark);
+        document.getElementById('today-date-pill').textContent = formatReadableDate(getTodayISO());
+
+        renderDashboard();
+        renderExamsView();
+        renderPlannerView();
+        renderSubjectsView();
+        renderCalendarView();
+        renderAnalyticsView();
+        updateLiveCountdowns();
+      }
+
+      function triggerScrollReveal() {
+        const items = document.querySelectorAll('.reveal-item');
+        if (!('IntersectionObserver' in window)) {
+          items.forEach(el => el.classList.add('is-visible'));
+          return;
+        }
+        const observer = new IntersectionObserver((entries, obs) => {
+          entries.forEach((entry, i) => {
+            if (entry.isIntersecting) {
+              setTimeout(() => {
+                entry.target.classList.remove('will-animate');
+                entry.target.classList.add('is-visible');
+              }, i * 45);
+              obs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08 });
+
+        items.forEach(el => {
+          if (!el.classList.contains('is-visible')) {
+            el.classList.add('will-animate');
+            observer.observe(el);
+            setTimeout(() => {
+              el.classList.remove('will-animate');
+              el.classList.add('is-visible');
+            }, 900);
+          }
+        });
+      }
+
+      function initScrollEffects() {
+        window.addEventListener('scroll', () => {
+          const scrollTop = window.scrollY;
+          const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+          const pct = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
+          document.getElementById('scroll-progress').style.width = `${pct}%`;
+
+          document.querySelectorAll('[data-parallax]').forEach(orb => {
+            const speed = Number(orb.getAttribute('data-parallax')) || 0;
+            orb.style.transform = `translate3d(0, ${scrollTop * speed}px, 0)`;
+          });
+        }, { passive: true });
+      }
+
+      function bindEvents() {
+        document.getElementById('nav-list').addEventListener('click', e => {
+          const btn = e.target.closest('.nav-btn');
+          if (btn && btn.dataset.view) switchView(btn.dataset.view);
+        });
+
+        document.getElementById('mobile-menu-btn').addEventListener('click', e => {
+          e.stopPropagation();
+          document.getElementById('sidebar').classList.toggle('open');
+        });
+
+        document.querySelector('.main-area').addEventListener('click', e => {
+          const jumpBtn = e.target.closest('[data-jump]');
+          if (jumpBtn) {
+            switchView(jumpBtn.getAttribute('data-jump'));
+            return;
+          }
+          const sb = document.getElementById('sidebar');
+          if (sb.classList.contains('open')) sb.classList.remove('open');
+        });
+
+        document.getElementById('theme-toggle-btn').addEventListener('click', () => {
+          state.settings.darkTheme = !state.settings.darkTheme;
+          saveState();
+          document.body.classList.toggle('light-theme', !state.settings.darkTheme);
+          showToast(state.settings.darkTheme ? 'Switched to Futuristic Dark Mode' : 'Switched to Clean Light Mode');
+        });
+
+        document.getElementById('load-cbse-preset-btn').addEventListener('click', () => {
+          openConfirmModal(
+            'Load CBSE Class 12 Sample Preset?',
+            'This will add sample board examination dates, core subjects, and syllabus chapters (clearly labeled as sample data, not official dates). Existing items will be preserved.',
+            () => {
+              const today = getTodayISO();
+              const presetSubs = [
+                { name: 'English Core (301)', color: '#38bdf8' },
+                { name: 'Physics (042)', color: '#0284c7' },
+                { name: 'Chemistry (043)', color: '#34d399' },
+                { name: 'Mathematics (041)', color: '#a78bfa' },
+                { name: 'Computer Science (083)', color: '#fbbf24' }
+              ];
+
+              const subMap = {};
+              presetSubs.forEach(ps => {
+                let existing = state.subjects.find(s => s.name.toLowerCase() === ps.name.toLowerCase());
+                if (!existing) {
+                  existing = { id: generateId('sub'), name: ps.name, color: ps.color };
+                  state.subjects.push(existing);
+                }
+                subMap[ps.name] = existing.id;
+              });
+
+              const sampleExams = [
+                { subject: 'English Core (301) [Sample]', date: addDaysISO(today, 12), time: '10:30', notes: 'CBSE Sample Timetable — Not Official' },
+                { subject: 'Physics (042) [Sample]', date: addDaysISO(today, 16), time: '10:30', notes: 'CBSE Sample Timetable — Not Official' },
+                { subject: 'Chemistry (043) [Sample]', date: addDaysISO(today, 20), time: '10:30', notes: 'CBSE Sample Timetable — Not Official' },
+                { subject: 'Mathematics (041) [Sample]', date: addDaysISO(today, 24), time: '10:30', notes: 'CBSE Sample Timetable — Not Official' },
+                { subject: 'Computer Science (083) [Sample]', date: addDaysISO(today, 26), time: '10:30', notes: 'CBSE Sample Timetable — Not Official' }
+              ];
+
+              sampleExams.forEach(se => {
+                const exists = state.exams.some(ex => ex.subject.toLowerCase() === se.subject.toLowerCase() && ex.date === se.date);
+                if (!exists) {
+                  state.exams.push({ id: generateId('ex'), ...se });
+                }
+              });
+
+              const sampleChapters = [
+                { sub: 'English Core (301)', name: 'Flamingo Prose & Poetry', offset: 3 },
+                { sub: 'English Core (301)', name: 'Vistas & Creative Writing', offset: 6 },
+                { sub: 'Physics (042)', name: 'Magnetic Effects & EMI', offset: 5 },
+                { sub: 'Physics (042)', name: 'Dual Nature, Atoms & Nuclei', offset: 9 },
+                { sub: 'Chemistry (043)', name: 'Coordination Compounds', offset: 7 },
+                { sub: 'Chemistry (043)', name: 'Biomolecules & Amines', offset: 11 },
+                { sub: 'Mathematics (041)', name: 'Matrices, Determinants & Continuity', offset: 8 },
+                { sub: 'Mathematics (041)', name: 'Linear Programming & Probability', offset: 14 },
+                { sub: 'Computer Science (083)', name: 'Python File Handling & Stacks', offset: 10 },
+                { sub: 'Computer Science (083)', name: 'Computer Networks & SQL', offset: 15 }
+              ];
+
+              sampleChapters.forEach(sc => {
+                const subId = subMap[sc.sub];
+                const exists = state.chapters.some(c => c.subjectId === subId && c.name.toLowerCase() === sc.name.toLowerCase());
+                if (!exists && subId) {
+                  state.chapters.push({
+                    id: generateId('ch'),
+                    subjectId: subId,
+                    name: sc.name,
+                    targetDate: addDaysISO(today, sc.offset),
+                    completed: false,
+                    completedDate: null
+                  });
+                }
+              });
+
+              saveState();
+              renderAll();
+              showToast('Loaded CBSE Class 12 sample timetable & chapters!');
+            }
+          );
+        });
+
+        document.getElementById('exam-form').addEventListener('submit', e => {
+          e.preventDefault();
+          const editId = document.getElementById('exam-edit-id').value;
+          const subject = document.getElementById('exam-subject').value.trim();
+          const date = document.getElementById('exam-date').value;
+          const time = document.getElementById('exam-time').value || '10:30';
+          const notes = document.getElementById('exam-notes').value.trim();
+
+          if (!subject || !date) {
+            showToast('Please enter both subject name and examination date.');
+            return;
+          }
+
+          const duplicate = state.exams.some(
+            ex => ex.id !== editId && ex.subject.toLowerCase() === subject.toLowerCase() && ex.date === date
+          );
+          if (duplicate) {
+            showToast('An examination for this subject on the same date already exists.');
+            return;
+          }
+
+          if (editId) {
+            const idx = state.exams.findIndex(x => x.id === editId);
+            if (idx !== -1) state.exams[idx] = { ...state.exams[idx], subject, date, time, notes };
+            showToast('Examination updated.');
+          } else {
+            state.exams.push({ id: generateId('ex'), subject, date, time, notes });
+            showToast(`Scheduled examination: ${subject}`);
+          }
+
+          e.target.reset();
+          document.getElementById('exam-time').value = '10:30';
+          document.getElementById('exam-edit-id').value = '';
+          document.getElementById('exam-form-title').textContent = '➕ Schedule Board Examination';
+          document.getElementById('exam-cancel-edit').style.display = 'none';
+          saveState();
+          renderAll();
+        });
+
+        document.getElementById('exam-cancel-edit').addEventListener('click', () => {
+          document.getElementById('exam-form').reset();
+          document.getElementById('exam-time').value = '10:30';
+          document.getElementById('exam-edit-id').value = '';
+          document.getElementById('exam-form-title').textContent = '➕ Schedule Board Examination';
+          document.getElementById('exam-cancel-edit').style.display = 'none';
+        });
+
+        document.getElementById('imp-date-form').addEventListener('submit', e => {
+          e.preventDefault();
+          const editId = document.getElementById('imp-edit-id').value;
+          const title = document.getElementById('imp-title').value.trim();
+          const category = document.getElementById('imp-category').value;
+          const date = document.getElementById('imp-date').value;
+          const notes = document.getElementById('imp-notes').value.trim();
+
+          if (!title || !date) {
+            showToast('Please enter both event title and date.');
+            return;
+          }
+
+          if (editId) {
+            const idx = state.importantDates.findIndex(x => x.id === editId);
+            if (idx !== -1) state.importantDates[idx] = { ...state.importantDates[idx], title, category, date, notes };
+            showToast('Academic date updated.');
+          } else {
+            state.importantDates.push({ id: generateId('imp'), title, category, date, notes });
+            showToast('Important academic date saved.');
+          }
+
+          e.target.reset();
+          document.getElementById('imp-edit-id').value = '';
+          document.getElementById('imp-date-form-title').textContent = '📅 Important Academic Dates & Milestones';
+          document.getElementById('imp-cancel-edit').style.display = 'none';
+          saveState();
+          renderAll();
+        });
+
+        document.getElementById('imp-cancel-edit').addEventListener('click', () => {
+          document.getElementById('imp-date-form').reset();
+          document.getElementById('imp-edit-id').value = '';
+          document.getElementById('imp-date-form-title').textContent = '📅 Important Academic Dates & Milestones';
+          document.getElementById('imp-cancel-edit').style.display = 'none';
+        });
+
+        document.getElementById('subject-form').addEventListener('submit', e => {
+          e.preventDefault();
+          const editId = document.getElementById('subject-edit-id').value;
+          const name = document.getElementById('subject-name').value.trim();
+          const color = document.getElementById('subject-color').value || '#38bdf8';
+
+          if (!name) {
+            showToast('Please enter a subject name.');
+            return;
+          }
+
+          const duplicate = state.subjects.some(s => s.id !== editId && s.name.toLowerCase() === name.toLowerCase());
+          if (duplicate) {
+            showToast('A subject with this name already exists.');
+            return;
+          }
+
+          if (editId) {
+            const idx = state.subjects.findIndex(s => s.id === editId);
+            if (idx !== -1) state.subjects[idx] = { ...state.subjects[idx], name, color };
+            showToast('Subject updated.');
+          } else {
+            state.subjects.push({ id: generateId('sub'), name, color });
+            showToast(`Added subject: ${name}`);
+          }
+
+          e.target.reset();
+          document.getElementById('subject-color').value = '#38bdf8';
+          document.getElementById('subject-edit-id').value = '';
+          document.getElementById('subject-form-title').textContent = '➕ Add / Edit Subject';
+          document.getElementById('subject-cancel-edit').style.display = 'none';
+          saveState();
+          renderAll();
+        });
+
+        document.getElementById('subject-cancel-edit').addEventListener('click', () => {
+          document.getElementById('subject-form').reset();
+          document.getElementById('subject-color').value = '#38bdf8';
+          document.getElementById('subject-edit-id').value = '';
+          document.getElementById('subject-form-title').textContent = '➕ Add / Edit Subject';
+          document.getElementById('subject-cancel-edit').style.display = 'none';
+        });
+
+        document.getElementById('chapter-form').addEventListener('submit', e => {
+          e.preventDefault();
+          const editId = document.getElementById('chapter-edit-id').value;
+          const subjectId = document.getElementById('chapter-subject').value;
+          const name = document.getElementById('chapter-name').value.trim();
+          const targetDate = document.getElementById('chapter-target-date').value;
+
+          if (!subjectId) {
+            showToast('Please create and select a subject first.');
+            return;
+          }
+          if (!name || !targetDate) {
+            showToast('Please enter both chapter name and target date.');
+            return;
+          }
+
+          if (editId) {
+            const idx = state.chapters.findIndex(c => c.id === editId);
+            if (idx !== -1) state.chapters[idx] = { ...state.chapters[idx], subjectId, name, targetDate };
+            showToast('Chapter updated.');
+          } else {
+            state.chapters.push({
+              id: generateId('ch'),
+              subjectId,
+              name,
+              targetDate,
+              completed: false,
+              completedDate: null
+            });
+            showToast(`Added chapter "${name}".`);
+          }
+
+          document.getElementById('chapter-name').value = '';
+          document.getElementById('chapter-edit-id').value = '';
+          document.getElementById('chapter-form-title').textContent = '📑 Add / Edit Chapter';
+          document.getElementById('chapter-cancel-edit').style.display = 'none';
+          saveState();
+          renderAll();
+        });
+
+        document.getElementById('chapter-cancel-edit').addEventListener('click', () => {
+          document.getElementById('chapter-name').value = '';
+          document.getElementById('chapter-edit-id').value = '';
+          document.getElementById('chapter-form-title').textContent = '📑 Add / Edit Chapter';
+          document.getElementById('chapter-cancel-edit').style.display = 'none';
+        });
+
+        document.getElementById('chapter-filter-status').addEventListener('change', renderSubjectsView);
+
+        document.getElementById('save-capacity-btn').addEventListener('click', () => {
+          const val = Math.max(1, Math.min(8, Number(document.getElementById('daily-capacity-input').value) || 3));
+          state.settings.dailyCapacity = val;
+          saveState();
+          renderAll();
+          showToast(`Daily study capacity updated to ${val} chapter(s)/day.`);
+        });
+
+        document.getElementById('pomo-subject-select').addEventListener('change', populatePomodoroSelectors);
+
+        document.getElementById('pomo-start-btn').addEventListener('click', () => {
+          if (pomoRunning) return;
+          pomoRunning = true;
+          pomoInterval = setInterval(() => {
+            if (pomoSecondsLeft > 0) {
+              pomoSecondsLeft--;
+              updatePomodoroDisplay();
+            } else {
+              clearInterval(pomoInterval);
+              pomoRunning = false;
+              pomoSecondsLeft = 25 * 60;
+              updatePomodoroDisplay();
+              logPomodoroSession();
+            }
+          }, 1000);
+          showToast('Pomodoro focus session started.');
+        });
+
+        document.getElementById('pomo-pause-btn').addEventListener('click', () => {
+          clearInterval(pomoInterval);
+          pomoRunning = false;
+          showToast('Pomodoro timer paused.');
+        });
+
+        document.getElementById('pomo-reset-btn').addEventListener('click', () => {
+          clearInterval(pomoInterval);
+          pomoRunning = false;
+          pomoSecondsLeft = 25 * 60;
+          updatePomodoroDisplay();
+        });
+
+        document.getElementById('pomo-complete-now-btn').addEventListener('click', logPomodoroSession);
+
+        document.getElementById('cal-prev-btn').addEventListener('click', () => {
+          calendarCursor.setDate(1);
+          calendarCursor.setMonth(calendarCursor.getMonth() - 1);
+          renderCalendarView();
+        });
+
+        document.getElementById('cal-next-btn').addEventListener('click', () => {
+          calendarCursor.setDate(1);
+          calendarCursor.setMonth(calendarCursor.getMonth() + 1);
+          renderCalendarView();
+        });
+
+        document.getElementById('cal-today-btn').addEventListener('click', () => {
+          calendarCursor = new Date();
+          selectedCalDateStr = getTodayISO();
+          renderCalendarView();
+        });
+
+        document.getElementById('run-sim-btn').addEventListener('click', runWhatIfSimulator);
+        document.getElementById('sim-pace-input').addEventListener('input', runWhatIfSimulator);
+
+        document.getElementById('export-json-btn').addEventListener('click', () => {
+          const payload = JSON.stringify(state, null, 2);
+          const blob = new Blob([payload], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `BoardReady_Backup_${getTodayISO()}.json`;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          URL.revokeObjectURL(url);
+          showToast('JSON backup exported!');
+        });
+
+        document.getElementById('import-json-input').addEventListener('change', e => {
+          const file = e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = ev => {
+            try {
+              const parsed = JSON.parse(ev.target.result);
+              if (
+                !parsed ||
+                typeof parsed !== 'object' ||
+                !Array.isArray(parsed.exams) ||
+                !Array.isArray(parsed.subjects) ||
+                !Array.isArray(parsed.chapters)
+              ) {
+                showToast('Invalid backup file: Missing required BoardReady structure.');
+                e.target.value = '';
+                return;
+              }
+              openConfirmModal(
+                'Restore JSON Backup?',
+                'This will replace your current BoardReady data with the imported backup file. Existing data will be overwritten.',
+                () => {
+                  state = {
+                    exams: parsed.exams || [],
+                    importantDates: Array.isArray(parsed.importantDates) ? parsed.importantDates : [],
+                    subjects: parsed.subjects || [],
+                    chapters: parsed.chapters || [],
+                    revisions: Array.isArray(parsed.revisions) ? parsed.revisions : [],
+                    focusSessions: Array.isArray(parsed.focusSessions) ? parsed.focusSessions : [],
+                    settings: {
+                      dailyCapacity: Number(parsed.settings?.dailyCapacity) || 3,
+                      darkTheme: parsed.settings?.darkTheme !== undefined ? Boolean(parsed.settings?.darkTheme) : true
+                    }
+                  };
+                  saveState();
+                  renderAll();
+                  showToast('Backup restored successfully!');
+                }
+              );
+            } catch (err) {
+              showToast('Failed to import JSON: Corrupted or unreadable file.');
+            }
+            e.target.value = '';
+          };
+          reader.readAsText(file);
+        });
+
+        document.getElementById('reset-all-btn').addEventListener('click', () => {
+          openConfirmModal(
+            'Reset All BoardReady Data?',
+            'All scheduled exams, subjects, chapters, revision schedules, and Pomodoro logs will be permanently cleared.',
+            () => {
+              state = getDefaultState();
+              saveState();
+              renderAll();
+              showToast('All data has been reset.');
+            }
+          );
+        });
+
+        document.getElementById('modal-cancel-btn').addEventListener('click', closeConfirmModal);
+        document.getElementById('modal-confirm-btn').addEventListener('click', () => {
+          if (typeof confirmCallback === 'function') confirmCallback();
+          closeConfirmModal();
+        });
+
+        document.addEventListener('click', e => {
+          const chToggle = e.target.closest('[data-toggle-ch]');
+          if (chToggle) {
+            toggleChapterCompletion(chToggle.getAttribute('data-toggle-ch'));
+            return;
+          }
+
+          const revToggle = e.target.closest('[data-toggle-rev]');
+          if (revToggle) {
+            toggleRevisionCompletion(revToggle.getAttribute('data-toggle-rev'));
+            return;
+          }
+
+          const editEx = e.target.closest('[data-edit-exam]');
+          if (editEx) {
+            const ex = state.exams.find(x => x.id === editEx.getAttribute('data-edit-exam'));
+            if (ex) {
+              document.getElementById('exam-edit-id').value = ex.id;
+              document.getElementById('exam-subject').value = ex.subject;
+              document.getElementById('exam-date').value = ex.date;
+              document.getElementById('exam-time').value = ex.time || '10:30';
+              document.getElementById('exam-notes').value = ex.notes || '';
+              document.getElementById('exam-form-title').textContent = '✏️ Edit Examination';
+              document.getElementById('exam-cancel-edit').style.display = 'inline-flex';
+              document.getElementById('exam-form').scrollIntoView({ behavior: 'smooth' });
+            }
+            return;
+          }
+
+          const delEx = e.target.closest('[data-del-exam]');
+          if (delEx) {
+            const id = delEx.getAttribute('data-del-exam');
+            openConfirmModal('Delete Examination?', 'Remove this examination from your schedule?', () => {
+              state.exams = state.exams.filter(x => x.id !== id);
+              saveState();
+              renderAll();
+              showToast('Examination deleted.');
+            });
+            return;
+          }
+
+          const editImp = e.target.closest('[data-edit-imp]');
+          if (editImp) {
+            const imp = state.importantDates.find(x => x.id === editImp.getAttribute('data-edit-imp'));
+            if (imp) {
+              document.getElementById('imp-edit-id').value = imp.id;
+              document.getElementById('imp-title').value = imp.title;
+              document.getElementById('imp-category').value = imp.category;
+              document.getElementById('imp-date').value = imp.date;
+              document.getElementById('imp-notes').value = imp.notes || '';
+              document.getElementById('imp-date-form-title').textContent = '✏️ Edit Important Date';
+              document.getElementById('imp-cancel-edit').style.display = 'inline-flex';
+              document.getElementById('imp-date-form').scrollIntoView({ behavior: 'smooth' });
+            }
+            return;
+          }
+
+          const delImp = e.target.closest('[data-del-imp]');
+          if (delImp) {
+            const id = delImp.getAttribute('data-del-imp');
+            openConfirmModal('Delete Academic Event?', 'Remove this important academic date?', () => {
+              state.importantDates = state.importantDates.filter(x => x.id !== id);
+              saveState();
+              renderAll();
+              showToast('Academic event deleted.');
+            });
+            return;
+          }
+
+          const editSub = e.target.closest('[data-edit-sub]');
+          if (editSub) {
+            const sub = state.subjects.find(s => s.id === editSub.getAttribute('data-edit-sub'));
+            if (sub) {
+              document.getElementById('subject-edit-id').value = sub.id;
+              document.getElementById('subject-name').value = sub.name;
+              document.getElementById('subject-color').value = sub.color || '#38bdf8';
+              document.getElementById('subject-form-title').textContent = '✏️ Edit Subject';
+              document.getElementById('subject-cancel-edit').style.display = 'inline-flex';
+              document.getElementById('subject-form').scrollIntoView({ behavior: 'smooth' });
+            }
+            return;
+          }
+
+          const delSub = e.target.closest('[data-del-sub]');
+          if (delSub) {
+            const id = delSub.getAttribute('data-del-sub');
+            openConfirmModal(
+              'Delete Subject?',
+              'Deleting this subject will also delete all chapters and revision schedules under it.',
+              () => {
+                state.subjects = state.subjects.filter(s => s.id !== id);
+                state.chapters = state.chapters.filter(c => c.subjectId !== id);
+                state.revisions = state.revisions.filter(r => r.subjectId !== id);
+                saveState();
+                renderAll();
+                showToast('Subject and its chapters deleted.');
+              }
+            );
+            return;
+          }
+
+          const editCh = e.target.closest('[data-edit-ch]');
+          if (editCh) {
+            const ch = state.chapters.find(c => c.id === editCh.getAttribute('data-edit-ch'));
+            if (ch) {
+              document.getElementById('chapter-edit-id').value = ch.id;
+              document.getElementById('chapter-subject').value = ch.subjectId;
+              document.getElementById('chapter-name').value = ch.name;
+              document.getElementById('chapter-target-date').value = ch.targetDate;
+              document.getElementById('chapter-form-title').textContent = '✏️ Edit Chapter';
+              document.getElementById('chapter-cancel-edit').style.display = 'inline-flex';
+              document.getElementById('chapter-form').scrollIntoView({ behavior: 'smooth' });
+            }
+            return;
+          }
+
+          const delCh = e.target.closest('[data-del-ch]');
+          if (delCh) {
+            const id = delCh.getAttribute('data-del-ch');
+            openConfirmModal('Delete Chapter?', 'Remove this chapter and its scheduled revisions?', () => {
+              state.chapters = state.chapters.filter(c => c.id !== id);
+              state.revisions = state.revisions.filter(r => r.chapterId !== id);
+              saveState();
+              renderAll();
+              showToast('Chapter deleted.');
+            });
+            return;
+          }
+
+          const calCell = e.target.closest('[data-cal-date]');
+          if (calCell) {
+            const iso = calCell.getAttribute('data-cal-date');
+            selectedCalDateStr = iso;
+            renderCalendarView();
+          }
+        });
+      }
+
+      window.addEventListener('DOMContentLoaded', () => {
+        bindEvents();
+        initScrollEffects();
+        renderAll();
+        triggerScrollReveal();
+        setInterval(updateLiveCountdowns, 1000);
+      });
+    })();
+  </script>
+</body>
+</html>
